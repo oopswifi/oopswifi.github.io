@@ -1,0 +1,60 @@
+{
+  "id": "./",
+  "name": "糟了！我只是來戀綜修網線的",
+  "short_name": "修網線",
+  "description": "被裁員的程式設計師去戀綜片場修網線，結果被總導演抓去當男嘉賓。第一人稱真人風互動戀愛喜劇：5 位女嘉賓、限時抉擇、28 個結局和一條隱藏路線。序章和第一集免費，瀏覽器打開就能玩。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#14151f",
+  "theme_color": "#14151f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/group_villa_ext_sunset-wide.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "五位女嘉賓在海邊別墅前"
+    },
+    {
+      "src": "screenshots/nian_living_night_smug-wide.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "總導演顧念問：「你，單身嗎？」"
+    },
+    {
+      "src": "screenshots/man_villa_ext_day_happy-narrow.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "女嘉賓唐小滿"
+    },
+    {
+      "src": "screenshots/yan_villa_ext_day_smile-narrow.jpg",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "女嘉賓溫言"
+    }
+  ]
+}

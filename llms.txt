@@ -9,7 +9,7 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 - 名称 Title: 糟了！我只是来恋综修网线的 / Oops! I'm Just Here to Fix the Wi-Fi
 - 开发者 Developer: iCodeWoods（独立开发者 / independent developer）
 - 类型 Genre: 第一人称真人风互动恋爱喜剧（视觉小说）/ interactive dating-show comedy (visual novel)
-- 平台 Platform: 网页浏览器，手机（横屏）或电脑，不用下载 / web browser, phone or desktop, no download
+- 平台 Platform: 网页浏览器，手机（竖着横着都行）或电脑，不用下载 / web browser, phone (upright or sideways) or desktop, no download
 - 语言 Language: 简体中文、繁體中文、English（游戏内切换）/ Simplified Chinese, Traditional Chinese and English (switch in game)
 - 价格 Price: 序章和第一集免费；完整版激活码：约 ¥7（US$1），一次性购买 / free demo; full game US$1, one-time
 - 内容 Content: 5 位女嘉宾和一条隐藏路线，28 个结局；本作含暧昧和亲密情节（泳装、吻戏），无裸露 / Contains romance scenes (swimwear, kissing); no nudity or sexual content.
@@ -22,6 +22,7 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 ## 页面 Pages
 
 - [免费试玩 Play](https://oopswifi.github.io/): 游戏本身，序章和第一集免费 / the game; the prologue and episode 1 are free
+- [Oops! I'm Just Here to Fix the Wi-Fi (English)](https://oopswifi.github.io/index-en.html): 游戏首页的英文版，从这里用英文开始玩 / the game's front page in English, which starts the game in English
 - [糟了！我只是來戀綜修網線的（繁體中文）](https://oopswifi.github.io/index-hant.html): 游戏首页的繁体中文版，从这里用繁体中文开始玩 / the game's front page in Traditional Chinese, which starts the game in Traditional
 - [关于与购买 About](https://oopswifi.github.io/about.html): 价格、交付、退款、隐私、联系方式和常见问题 / price, delivery, refunds, privacy, contact and FAQ
 - [About & buying (English)](https://oopswifi.github.io/about-en.html): 英文版的关于与购买 / the about page in English: price, delivery, refunds, privacy, contact and the AI disclosure
@@ -40,6 +41,7 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 - [Mandarin reading practice](https://oopswifi.github.io/mandarin.html): 给学中文的成年人的阅读课：序章开场，拼音、英文和简繁 / a reading lesson for adult learners: the opening scene with pinyin, English, Simplified and Traditional
 - [「你，单身吗？」](https://oopswifi.github.io/choice.html): 序章里总导演的问题，不进游戏也能回答 / the director's question from the prologue, playable without the game
 - [「你，單身嗎？」（繁體中文）](https://oopswifi.github.io/choice-hant.html): 同一个问题的繁体中文版 / the same question in Traditional Chinese
+- [“You. Single?” (English)](https://oopswifi.github.io/choice-en.html): 同一个问题的英文版 / the same question in English
 - [光猫指示灯速查（修网线百科）](https://oopswifi.github.io/wiki/guangmao.html): LOS 亮红灯、PON 闪烁是什么意思，宽带报修电话，每条附来源 / what the lights on a fibre modem mean and which hotline to call, with sources
 - [光貓指示燈速查（繁體中文）](https://oopswifi.github.io/wiki/guangmao-hant.html): 同一页的繁体中文版 / the same page in Traditional Chinese
 - [路由器后台地址大全（修网线百科）](https://oopswifi.github.io/wiki/router-login.html): 常见路由器的后台地址、后台打不开怎么办、三个该关掉的开关，每条附来源 / router admin addresses, what to check when the admin page will not open, three settings to turn off, with sources
@@ -55,7 +57,7 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 
 ### 在哪里玩？要下载吗？
 
-打开 https://oopswifi.github.io/ 就能玩，手机（横屏）或电脑的浏览器都可以，不用下载，也不用注册。存档只保存在你的浏览器里。
+打开 https://oopswifi.github.io/ 就能玩，手机（竖着横着都行）或电脑的浏览器都可以，不用下载，也不用注册。存档只保存在你的浏览器里。
 
 ### 多少钱？免费吗？
 

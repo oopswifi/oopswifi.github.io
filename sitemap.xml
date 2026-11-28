@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oopswifi.github.io/</loc></url>
+  <url><loc>https://oopswifi.github.io/index-en.html</loc></url>
   <url><loc>https://oopswifi.github.io/index-hant.html</loc></url>
   <url><loc>https://oopswifi.github.io/about.html</loc></url>
   <url><loc>https://oopswifi.github.io/about-en.html</loc></url>
@@ -19,6 +20,7 @@
   <url><loc>https://oopswifi.github.io/mandarin.html</loc></url>
   <url><loc>https://oopswifi.github.io/choice.html</loc></url>
   <url><loc>https://oopswifi.github.io/choice-hant.html</loc></url>
+  <url><loc>https://oopswifi.github.io/choice-en.html</loc></url>
   <url><loc>https://oopswifi.github.io/wiki/guangmao.html</loc></url>
   <url><loc>https://oopswifi.github.io/wiki/guangmao-hant.html</loc></url>
   <url><loc>https://oopswifi.github.io/wiki/router-login.html</loc></url>
