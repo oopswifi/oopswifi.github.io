@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-juMo/zZwtZS/cLaGc4+JHdOFCTca1k5i8pPRBfTectY='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-YBb9775BdvH8UHIVTgx1M4oM0FjGqTwUP0GGa+1QFeA='">
 <title>折一架海风纸飞机 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="收到一架海风纸飞机？点开看看写了什么；也可以折一架回给朋友。来自《糟了！我只是来恋综修网线的》，序章和第一集免费，浏览器打开就能玩。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -127,17 +127,22 @@
   var SAY = "我给你折了一架纸飞机 ✈️ 点开看看写了什么：";
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var q = new URLSearchParams(location.search);
-  var m = q.get('m');
-  var f = q.get('f');
+  // Each number by its leading digit (#1176): a chat or a sender's next words glue 「。」「，」「/」 onto the link, and an
+  // unsigned plane's link ends in the note's number. A parameter that starts with no digit, or with two (no note or
+  // signature has a two-digit number), still opens the folding desk.
+  var digit = function (v, max) { var d = /^[0-9](?![0-9])/.exec(v || ''); return d && +d[0] < max ? +d[0] : -1; };
+  var m = digit(q.get('m'), NOTES.length);
+  var f = digit(q.get('f'), SIGNS.length);
   var $ = function (id) { return document.getElementById(id); };
-  if (/^[0-9]$/.test(m || '') && +m < NOTES.length) {
-    var sign = /^[0-9]$/.test(f || '') && +f < SIGNS.length ? SIGNS[+f] : '';
+  if (m >= 0) {
+    var sign = f >= 0 ? SIGNS[f] : '';
     $('desk').hidden = true;
     $('sea').hidden = false;
-    $('msg').textContent = NOTES[+m];
+    $('msg').textContent = NOTES[m];
     $('from').textContent = sign;
-    // The other script shows the same plane.
-    Array.prototype.forEach.call(document.querySelectorAll('.langs a'), function (a) { a.search = location.search; });
+    // The other script shows the same plane, from the numbers read here and not the glued address.
+    var same = '?m=' + m + (f > 0 ? '&f=' + f : '');
+    Array.prototype.forEach.call(document.querySelectorAll('.langs a'), function (a) { a.search = same; });
     // The plane is the button; the note is a paragraph beside it, hidden until it opens, then given the focus so that a
     // screen reader reads it (#1032). With reduced motion it is open at once and there is no button left.
     var stage = $('catch');

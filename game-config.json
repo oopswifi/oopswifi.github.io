@@ -11,10 +11,10 @@
   },
   "payNote": "按美元结算 US$1。中国大陆可以用支付宝，也支持 PayPal、Apple Pay、Google Pay 和 Visa、Mastercard 等境外银行卡；微信支付是否可用，以结账页显示为准。付款后，激活码会显示在付款完成页，同时发到你的邮箱。",
   "payNoteEn": "Charged in US dollars: US$1. Pay with PayPal, Apple Pay, Google Pay or a Visa, Mastercard or other card (Alipay in mainland China; WeChat Pay only if the checkout page offers it). After payment, your activation code appears on the confirmation page and is emailed to you.",
-  "payNoteHant": "以美元计价 US$1，可用 Visa、Mastercard 等信用卡、Apple Pay、Google Pay 或 PayPal 付款（中国大陆也可以用支付宝；微信支付是否可用，以结账页显示为准）。付款后，激活码会显示在付款完成页，并寄到你的电子信箱。",
+  "payNoteHant": "以美元计价 US$1，可用 Visa、Mastercard 等信用卡或金融卡（签帐金融卡、扣账卡）、Apple Pay、Google Pay 或 PayPal 付款（中国大陆也可以用支付宝；微信支付是否可用，以结账页显示为准）。付款后，激活码会显示在付款完成页，并寄到你的电子信箱。",
   "payLine": "按 US$1 结算 · 支付宝 / PayPal / 银行卡 · 付款后立即拿到激活码",
   "payLineEn": "Pay by card, PayPal, Apple Pay or Google Pay · your activation code shows right after payment",
-  "payLineHant": "信用卡 / Apple Pay / Google Pay / PayPal 都能付款 · 付款后立即拿到激活码",
+  "payLineHant": "信用卡或金融卡 / Apple Pay / Google Pay / PayPal 都能付款 · 付款后立即拿到激活码",
   "seller": "iCodeWoods",
   "sellerUrl": "https://github.com/963239327",
   "statementName": "ICODEWOODS",
@@ -31,7 +31,11 @@
   "shareCard": "qr",
   "directCheckout": true,
   "analytics": {
-    "websiteId": "0be078b4-5724-40d2-b13c-160a5840fa8a"
+    "websiteId": "0be078b4-5724-40d2-b13c-160a5840fa8a",
+    "domains": [
+      "oopswifi.github.io",
+      "*.itch.zone"
+    ]
   },
   "indexNowKey": "61a2a4028eade9d349dae673270b3eed",
   "siteVerification": {
@@ -39,8 +43,8 @@
   },
   "english": "full",
   "whatsNew": {
-    "version": "0.22.0",
-    "zh": "快捷栏一键关配音，⚔️ 比一比可以当面扫码了",
-    "en": "Voices off in one tap on the quick bar; ⚔️ challenges by QR code face to face"
+    "version": "0.23.0",
+    "zh": "自己起的名字也有配音，弹幕不再挡脸，音量重新调过",
+    "en": "Voices play with a name of your own, comments fade over faces, and a new mix"
   }
 }

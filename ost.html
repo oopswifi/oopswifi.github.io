@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-cQ/50dqujk6xIVjZq7h/DEU+zJktPfSZTf+R2LLvVFQ='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-7cG6yP/l7tV8FrOA0whMiz1V4cI1KSNPzMHvPiNSBkM='">
 <title>修网线电台 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="「修网线电台」：《糟了！我只是来恋综修网线的》的游戏原声，在浏览器里实时合成的 8 首合成器 BGM，配一个 25 分钟番茄钟，写代码、自习的时候开着。点一下才出声。序章和第一集免费试玩。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -69,7 +69,8 @@
   #pomo-label { margin: 0; text-align: center; color: #ced4da; font-size: 15px; }
   #pomo .row { justify-content: center; margin-top: 8px; }
   #pomo-done { margin: 8px 0 0; text-align: center; color: #ffd43b; }
-  #pomo-done[hidden], #app[hidden] { display: none; }
+  #pomo-done[hidden], #app[hidden], #pomo-break[hidden] { display: none; }
+  #pomo-break { display: block; margin: 10px 0 0; padding: 11px 14px; border-radius: 12px; background: #c2255c; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; }
   .note { color: #adb5bd; font-size: 14px; }
   .go { display: block; padding: 14px 16px; border-radius: 16px; background: #c2255c; color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
   footer { margin-top: 24px; color: #868e96; font-size: 13px; text-align: center; }
@@ -104,10 +105,11 @@
       <p id="pomo-label">专注 · 修完这段代码就去谈恋爱</p>
       <div class="row"><button id="pomo-go" class="chip" type="button">▶ 开始</button><button id="pomo-reset" class="chip" type="button">↺ 重置</button></div>
       <p id="pomo-done" role="status" hidden></p>
+      <a id="pomo-break" href="./?ref=ost-break&lang=zh-Hans" target="_blank" rel="noopener" hidden>休息五分钟？去片场看看免费序章 ▶</a>
     </section>
   </div>
   <p class="note">音乐和游戏里一样，由程序在你的浏览器里实时合成：没有音频文件，也没有版权音乐。切到别的标签页也会接着放。每首放 4 分钟换下一首，想一直听这一首就点「🔁 单曲循环」。</p>
-  <a class="go" href="./?ref=ost&lang=zh-Hans">来自互动恋爱喜剧《糟了！我只是来恋综修网线的》 · 序章 + 第一集免费试玩 ▶</a>
+  <a class="go" href="./?ref=ost&lang=zh-Hans" target="_blank" rel="noopener">来自互动恋爱喜剧《糟了！我只是来恋综修网线的》 · 序章 + 第一集免费试玩 ▶</a>
   <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
 <script>(function () {
@@ -144,6 +146,25 @@ const SFX_NAMES = [
   'click', 'select', 'heart', 'pop', 'notify', 'phone', 'buzz', 'zap', 'whoosh', 'shutter', 'thunder',
   'crash', 'door', 'splash', 'cheer', 'stamp', 'ending', 'tick',
 ];
+/**
+ * The mix (#786), set by measuring it (scripts/mix-loudness.mjs): each bus's gain with its slider at 100 %, the master's,
+ * and the music's level while someone speaks. With the voices on (the default) the free demo played at −17.7 LUFS while
+ * the music between the lines sat 13.6 LU under them, lost on a phone's speaker; now the mix is about −20 LUFS, the music
+ * is about 4 dB louder, the effects 2–3 dB louder and the voices 2 dB quieter, and the music dips deeper under a voice,
+ * so the voices stay about 17 LU above it.
+ */
+const MIX = { music: 1.9, sfx: 2.2, voice: 1, master: 0.6, duck: 0.35 };
+/**
+ * A peak limiter after the master (#786): only the loudest moments are held down, so no peak passes −1 dBTP even with
+ * every slider at 100 % (the louder buses through the browser's default compressor would clip there). That compressor,
+ * used before, worked on the whole mix rather than its peaks.
+ */
+const LIMIT = { threshold: -8, knee: 0, ratio: 20, attack: 0.001, release: 0.15 };
+/**
+ * 设置's volume sliders are heard evenly (#786): the gain is the slider's value squared, so 50 % is 12 dB under 100 % (it
+ * was 6, and the bottom 15 % held 20 dB). A saved 0 stays silent and 100 % the loudest.
+ */
+const heard = (v        ) => v * v;
 class AudioEngine {
   ctx                      = null;
           master           ;
@@ -163,8 +184,12 @@ class AudioEngine {
           sfxVolume = 0.8;
   /** 0 while 角色配音 is off. */
           voiceVolume = 0;
-  /** Test hook: told about every music change and every sound effect played (scripts/promo-video.mjs). */
-  onEvent                                                       = null;
+  /**
+   * Test hook: told about every music change and every sound effect played (scripts/promo-video.mjs), and by
+   * src/engine/voice.ts about every recording of a spoken line as it starts ('voice': its key, and whether it is heard
+   * through a device) and as it is cut short ('voice-stop'), so the promo videos carry the voices too (#1115).
+   */
+  onEvent                                                                                                  = null;
   /** This browser has no Web Audio, or refused a context (#987): the game plays silent. */
   unavailable = false;
   /**
@@ -205,19 +230,24 @@ class AudioEngine {
   /** The buses, from the music, effects and voices through the master to the speakers. */
           build(ctx              ) {
     this.master = ctx.createGain();
-    this.master.gain.value = 0.9;
-    const comp = ctx.createDynamicsCompressor();
-    this.master.connect(comp).connect(ctx.destination);
+    this.master.gain.value = MIX.master;
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = LIMIT.threshold;
+    limiter.knee.value = LIMIT.knee;
+    limiter.ratio.value = LIMIT.ratio;
+    limiter.attack.value = LIMIT.attack;
+    limiter.release.value = LIMIT.release;
+    this.master.connect(limiter).connect(ctx.destination);
     this.bgmDuck = ctx.createGain();
     this.bgmDuck.connect(this.master);
     this.bgmBus = ctx.createGain();
-    this.bgmBus.gain.value = this.bgmVolume * 0.5;
+    this.bgmBus.gain.value = heard(this.bgmVolume) * MIX.music;
     this.bgmBus.connect(this.bgmDuck);
     this.sfxBus = ctx.createGain();
-    this.sfxBus.gain.value = this.sfxVolume;
+    this.sfxBus.gain.value = heard(this.sfxVolume) * MIX.sfx;
     this.sfxBus.connect(this.master);
     this.voiceBus = ctx.createGain();
-    this.voiceBus.gain.value = this.voiceVolume;
+    this.voiceBus.gain.value = heard(this.voiceVolume) * MIX.voice;
     this.voiceBus.connect(this.master);
     this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = this.noise.getChannelData(0);
@@ -229,9 +259,9 @@ class AudioEngine {
     this.sfxVolume = sfx;
     this.voiceVolume = voice;
     if (this.ctx) {
-      this.bgmBus.gain.setTargetAtTime(bgm * 0.5, this.ctx.currentTime, 0.05);
-      this.sfxBus.gain.setTargetAtTime(sfx, this.ctx.currentTime, 0.05);
-      this.voiceBus.gain.setTargetAtTime(voice, this.ctx.currentTime, 0.05);
+      this.bgmBus.gain.setTargetAtTime(heard(bgm) * MIX.music, this.ctx.currentTime, 0.05);
+      this.sfxBus.gain.setTargetAtTime(heard(sfx) * MIX.sfx, this.ctx.currentTime, 0.05);
+      this.voiceBus.gain.setTargetAtTime(heard(voice) * MIX.voice, this.ctx.currentTime, 0.05);
     }
     this.runScheduler();
     this.wake();
@@ -242,7 +272,7 @@ class AudioEngine {
   }
   /** The music dips while someone speaks, and comes back after. */
   duckMusic(on         ) {
-    if (this.ctx) this.bgmDuck.gain.setTargetAtTime(on ? 0.4 : 1, this.ctx.currentTime, on ? 0.08 : 0.35);
+    if (this.ctx) this.bgmDuck.gain.setTargetAtTime(on ? MIX.duck : 1, this.ctx.currentTime, on ? 0.08 : 0.35);
   }
   /**
    * Restarts sound the browser suspended or interrupted while the page is visible: iOS Safari does after the player
@@ -605,6 +635,8 @@ class AudioEngine {
     $('pomo').setAttribute('data-mode', mode);
     $('pomo-label').textContent = mode === 'focus' ? '专注 · 修完这段代码就去谈恋爱' : '休息 · 去阳台吹五分钟海风';
     $('pomo-go').textContent = tick ? '⏸ 暂停' : left === (mode === 'focus' ? D.focus : D.rest) ? '▶ 开始' : '▶ 继续';
+    // #1177: the rest, from 时间到 until it ends or ↺ 重置, is when the visitor looks up: a way into the free demo.
+    $('pomo-break').hidden = mode !== 'rest';
     document.title = tick ? fmt(left) + ' · ' + baseTitle : up ? up + ' · ' + baseTitle : baseTitle;
   }
   /** A silent source that ends when the time is up: its end comes on the audio clock, on time in a background tab. */
@@ -653,6 +685,9 @@ class AudioEngine {
     }
     draw();
   });
+  // Both ways into the game open a new tab (#1177): the music pauses as ⏸ pauses it, and a running 番茄钟 goes on
+  // counting here, its title and chime included (#771).
+  Array.prototype.forEach.call(document.querySelectorAll('a.go, #pomo-break'), function (a) { a.addEventListener('click', function () { if (playing) pause(); }); });
   $('pomo-reset').addEventListener('click', function () {
     clearInterval(tick);
     tick = null;

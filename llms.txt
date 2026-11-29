@@ -12,7 +12,7 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 - 平台 Platform: 网页浏览器，手机（竖着横着都行）或电脑，不用下载 / web browser, phone (upright or sideways) or desktop, no download
 - 语言 Language: 简体中文、繁體中文、English（游戏内切换）/ Simplified Chinese, Traditional Chinese and English (switch in game)
 - 价格 Price: 序章和第一集免费；完整版激活码：约 ¥7（US$1），一次性购买 / free demo; full game US$1, one-time
-- 内容 Content: 5 位女嘉宾和一条隐藏路线，28 个结局；本作含暧昧和亲密情节（泳装、吻戏），无裸露 / Contains romance scenes (swimwear, kissing); no nudity or sexual content.
+- 内容 Content: 5 位女嘉宾和一条隐藏路线，28 个结局；五天的节目里，和心动的她最多三次一对一约会：第二天、第四天，最后一天她和她的对手会约你同一个下午。本作含暧昧和亲密情节（泳装、吻戏），无裸露 / Five days on the show and up to three one-on-one dates with the woman you fall for: day 2, day 4, and on the last day she and her rival ask you out for the same afternoon. Contains romance scenes (swimwear, kissing); no nudity or sexual content.
 - AI: 画面由 AI 图像模型生成并经过修图；剧情和代码由开发者借助 AI 助手（GitHub Copilot）写成并审改；音乐和音效由游戏用程序实时合成；角色配音由 AI 语音模型（Qwen3-TTS）生成（序章和第一集每个角色都有，完整版里是女生的台词，可在「设置」里关掉），每个角色的声音按文字描述设计，没有使用任何真人的录音。
 - 网址 Website: https://oopswifi.github.io/
 - 购买 Store: https://payhip.com/b/XiZc4（Payhip）
@@ -67,6 +67,10 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 
 结账页有微信支付的话，它只显示一个二维码。在手机上付款：先截图，再打开微信「扫一扫」，点右上角「相册」选这张截图。在电脑上付款更方便：二维码显示在电脑屏幕上，用手机微信扫一下就行。可用的付款方式以 Payhip 结账页显示为准。
 
+### 要玩多久？
+
+免费试玩（序章和第一集）大约 11–16 分钟：开着配音用「自动」播放大约 11 分钟，自己点着读大约 16 分钟。完整版从序章玩到一个结局，一轮大约 26–38 分钟；把全部剧情每句都看一遍（28 个结局、番外和隐藏路线），大约 2.4–3.7 小时。这些时间是按 2026-11-29 的剧本算的：自己读按每分钟 350 字，翻车后回到上一个选择重选的时间也算在内。
+
 ### 有几个结局？
 
 28 个结局（含遗憾结局和番外 TRUE END），还有一条隐藏路线。翻车了可以一键回到上一个选择，也可以用「剧情回溯」跳回任何一个选择。
@@ -100,6 +104,10 @@ Open https://oopswifi.github.io/ in the browser of a phone (upright or sideways)
 ### How much is it? Is it free?
 
 The prologue and episode 1 are free. The full game is a one-time activation code, US$1, bought from Payhip: no subscription and no other in-game purchases, and your demo progress carries over.
+
+### How long does it take to play?
+
+The free demo (the prologue and episode 1) takes about 11–16 minutes: about 11 on Auto with the voices on, about 16 tapping through yourself. One run of the full game, from the prologue to an ending, takes about 26–38 minutes; reading every line once (all 28 endings, the Special and the hidden route) takes about 2.4–3.7 hours. The times are counted from the script of 2026-11-29: tapping through at 350 Chinese characters a minute, and going back to the last choice after a bad turn included.
 
 ### How many endings are there?
 
