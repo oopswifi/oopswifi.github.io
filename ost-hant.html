@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-xBTsj2DAIW/ok6tvyPICDMPtWo/iLkM1OOZVws7gMLM='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-0mQqrzOzkpe63LrLc97hj2w/CCuyYAkzLfQ4SDrOgKU='">
 <title>修網線電臺 · 糟了！我只是來戀綜修網線的</title>
     <meta name="description" content="「修網線電臺」：《糟了！我只是來戀綜修網線的》的遊戲原聲，在瀏覽器裡即時合成的 8 首合成器 BGM，配一個 25 分鐘番茄鐘，寫程式碼、自習的時候開著。點一下才出聲。序章和第一集免費試玩。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -15,7 +15,7 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="icon" href="./favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="manifest" href="./manifest-hant.webmanifest">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="糟了！我只是來戀綜修網線的">
     <meta property="og:title" content="修網線電臺 · 糟了！我只是來戀綜修網線的">
@@ -168,12 +168,17 @@ class AudioEngine {
   /** This browser has no Web Audio, or refused a context (#987): the game plays silent. */
   unavailable = false;
   /**
+   * In a frame of another page (#1128): true while the reader is back in that page (outside() in src/ui/embed.ts, set by
+   * main.ts). The sound pauses then, as in a hidden tab, and plays on when the game has the focus again.
+   */
+  away                = () => false;
+  /**
    * Must be called from a user gesture (browser autoplay policy). Never throws (#987): Lockdown Mode on an iPhone, iPad or
    * Mac has no Web Audio, and a browser may refuse a context; the game then plays silent, and the tap that called this
    * still does what it is for.
    */
   unlock() {
-    if (this.ctx) { this.wake(); return; }
+    if (this.ctx) { this.wake(true); return; }
     if (this.unavailable) return;
     let ctx              ;
     try {
@@ -190,7 +195,9 @@ class AudioEngine {
       if (document.visibilityState === 'hidden') void ctx.suspend().catch(() => {});
       else this.wake();
     });
-    for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown']) window.addEventListener(type, () => this.wake(), { capture: true, passive: true });
+    window.addEventListener('blur', () => setTimeout(() => { if (this.away()) void ctx.suspend().catch(() => {}); }));
+    window.addEventListener('focus', () => this.wake());
+    for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown']) window.addEventListener(type, () => this.wake(true), { capture: true, passive: true });
     const pending = this.mood;
     this.mood = 'none';
     if (pending !== 'none') this.playBgm(pending);
@@ -240,11 +247,13 @@ class AudioEngine {
   /**
    * Restarts sound the browser suspended or interrupted while the page is visible: iOS Safari does after the player
    * switched apps, locked the phone or took a call, and may only let a tap restart it (#546). Never while every volume
-   * is 0: a player who muted the game starts no sound.
+   * is 0: a player who muted the game starts no sound. Embedded, not while the reader is in the page around the game
+   * (#1128) unless `gesture`, a tap or key in the game.
    */
-          wake() {
+          wake(gesture = false) {
     const ctx = this.ctx;
     if (!ctx || ctx.state === 'running' || ctx.state === 'closed' || document.visibilityState !== 'visible') return;
+    if (!gesture && this.away()) return;
     if (this.bgmVolume === 0 && this.sfxVolume === 0 && this.voiceVolume === 0) return;
     void ctx.resume().catch(() => {});
   }

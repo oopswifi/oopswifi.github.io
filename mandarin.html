@@ -12,16 +12,16 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="icon" href="./favicon.ico" sizes="32x32">
     <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="manifest" href="./manifest-en.webmanifest">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="糟了！我只是来恋综修网线的">
+    <meta property="og:site_name" content="Oops! I&#39;m Just Here to Fix the Wi-Fi">
     <meta property="og:title" content="Mandarin reading practice: does 优化 mean &quot;improve&quot;? An HR meeting from a Chinese comedy game">
     <meta property="og:description" content="A short reading lesson for adult learners of Mandarin: the opening office scene of the browser game Oops! I&#39;m Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) line by line, with pinyin, English and Simplified or Traditional characters, then play it free.">
     <meta property="og:url" content="https://oopswifi.github.io/mandarin.html">
     <meta property="og:image" content="https://oopswifi.github.io/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="糟了！我只是来恋综修网线的：五位女嘉宾的合照">
+    <meta property="og:image:alt" content="Oops! I&#39;m Just Here to Fix the Wi-Fi: the five women of the show together">
     <meta property="og:locale" content="en_US">
     <meta itemprop="name" content="Mandarin reading practice: does 优化 mean &quot;improve&quot;? An HR meeting from a Chinese comedy game">
     <meta itemprop="image" content="https://oopswifi.github.io/og-cover.jpg">
@@ -46,6 +46,7 @@
   #s-hant:checked ~ main .hans { display: none; }
   .line { margin: 12px 0; padding: 10px 12px; border-left: 4px solid #f06595; background: #fff; border-radius: 6px; }
   .line p { margin: 0; }
+  .line audio { display: block; width: 100%; max-width: 320px; height: 36px; margin-top: 6px; }
   .zh { font-size: 20px; line-height: 1.7; }
   .py { color: #495057; font-size: 15px; }
   .en { color: #6c757d; font-size: 15px; }
@@ -66,6 +67,7 @@
   .cta.hant { display: none; }
   #s-hant:checked ~ main .cta.hant { display: block; }
   .tip { padding: 12px 14px; border-radius: 10px; background: #e7f5ff; font-size: 15px; }
+  .voice-note { color: #495057; font-size: 15px; }
   footer { margin-top: 30px; color: #5c636a; font-size: 13px; text-align: center; }
   footer a { color: #495057; }
 </style>
@@ -75,8 +77,9 @@
 <input type="radio" name="script" id="s-hant" class="sr" aria-label="Traditional characters">
 <main>
   <h1>In this HR meeting, does <span lang="zh-Hans">优化</span> mean "improve"?</h1>
-  <p>A five-minute reading lesson for adult learners of Mandarin. It is the opening scene of <a href="./about.html#en">Oops! I&#39;m Just Here to Fix the Wi-Fi</a> (<span lang="zh-Hans">糟了！我只是来恋综修网线的</span>), a comedy you play in the browser: a programmer is called into the small meeting room one minute before the weekend. Read it line by line, answer the question, then answer HR yourself in the game.</p>
+  <p>A five-minute reading lesson for adult learners of Mandarin. It is the opening scene of <a href="./about-en.html">Oops! I&#39;m Just Here to Fix the Wi-Fi</a> (<span lang="zh-Hans">糟了！我只是来恋综修网线的</span>), a comedy you play in the browser: a programmer is called into the small meeting room one minute before the weekend. Read it line by line, answer the question, then answer HR yourself in the game.</p>
   <div class="switch" role="group" aria-label="Characters"><label for="s-hans">简体 Simplified</label><label for="s-hant">繁體 Traditional</label></div>
+  <p class="voice-note">🔊 Each spoken line has a player: it is read by the game's own AI-generated voices, in Mandarin. In the game, every line of the free prologue and episode 1 is voiced.</p>
 
   <h2>1. The scene</h2>
   <div id="scene">
@@ -89,6 +92,7 @@
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">陆川，来一下小会议室。</span><span class="hant" lang="zh-Hant">陸川，來一下小會議室。</span></p>
       <p class="py" lang="zh-Latn-pinyin">Lù Chuān, lái yíxià xiǎo huìyìshì.</p>
       <p class="en">Lu Chuan, come to the small meeting room for a moment.</p>
+      <audio controls preload="none" src="./media/voice/jmmnhtk5q.mp3" aria-label="Listen (AI voice): Lu Chuan, come to the small meeting room for a moment."></audio>
     </div>
     <div class="line">
       <p class="zh"><span class="hans" lang="zh-Hans">（……小会议室。那个只用来开除人的小会议室。）</span><span class="hant" lang="zh-Hant">（……小會議室。那個只用來開除人的小會議室。）</span></p>
@@ -99,16 +103,19 @@
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">公司这边呢，经过慎重考虑，决定对你的岗位进行&quot;优化&quot;。</span><span class="hant" lang="zh-Hant">公司這邊呢，經過慎重考慮，決定對你的崗位進行&quot;優化&quot;。</span></p>
       <p class="py" lang="zh-Latn-pinyin">Gōngsī zhèbiān ne, jīngguò shènzhòng kǎolǜ, juédìng duì nǐ de gǎngwèi jìnxíng &quot;yōuhuà&quot;.</p>
       <p class="en">On the company&#39;s side, after careful consideration, we have decided to &quot;optimize&quot; your position.</p>
+      <audio controls preload="none" src="./media/voice/15jf7buqsml.mp3" aria-label="Listen (AI voice): On the company&#39;s side, after careful consideration, we have decided to &quot;optimize&quot; your position."></audio>
     </div>
     <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">你别多想。这是一个&quot;毕业&quot;的好机会。</span><span class="hant" lang="zh-Hant">你別多想。這是一個&quot;畢業&quot;的好機會。</span></p>
       <p class="py" lang="zh-Latn-pinyin">Nǐ bié duō xiǎng. Zhè shì yí ge &quot;bìyè&quot; de hǎo jīhuì.</p>
       <p class="en">Don&#39;t overthink it. This is a great chance to &quot;graduate&quot;.</p>
+      <audio controls preload="none" src="./media/voice/edq8oqm7nj.mp3" aria-label="Listen (AI voice): Don&#39;t overthink it. This is a great chance to &quot;graduate&quot;."></audio>
     </div>
     <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">有什么想说的吗？</span><span class="hant" lang="zh-Hant">有什麼想說的嗎？</span></p>
       <p class="py" lang="zh-Latn-pinyin">Yǒu shénme xiǎng shuō de ma?</p>
       <p class="en">Anything you&#39;d like to say?</p>
+      <audio controls preload="none" src="./media/voice/1wgkj945c72.mp3" aria-label="Listen (AI voice): Anything you&#39;d like to say?"></audio>
     </div>
   </div>
 
@@ -124,9 +131,16 @@
     <details class="answer">
       <summary><span class="key">1</span><span><span class="zh"><span class="hans" lang="zh-Hans">好的，我理解。</span><span class="hant" lang="zh-Hant">好的，我理解。</span></span> <span class="py" lang="zh-Latn-pinyin">Hǎo de, wǒ lǐjiě.</span><br><span class="en">OK, I understand.</span></span></summary>
       <div class="line">
+      <p class="zh"><b><span class="hans" lang="zh-Hans">我</span><span class="hant" lang="zh-Hant">我</span></b>：<span class="hans" lang="zh-Hans">好的，我理解。</span><span class="hant" lang="zh-Hant">好的，我理解。</span></p>
+      <p class="py" lang="zh-Latn-pinyin">Hǎo de, wǒ lǐjiě.</p>
+      <p class="en">OK, I understand.</p>
+      <audio controls preload="none" src="./media/voice/jl5ogu5qyp.mp3" aria-label="Listen (AI voice): OK, I understand."></audio>
+    </div>
+      <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">……你这么平静，反而让我有点害怕。</span><span class="hant" lang="zh-Hant">……你這麼平靜，反而讓我有點害怕。</span></p>
       <p class="py" lang="zh-Latn-pinyin">…Nǐ zhème píngjìng, fǎn&#39;ér ràng wǒ yǒudiǎn hàipà.</p>
       <p class="en">…You being this calm actually scares me a little.</p>
+      <audio controls preload="none" src="./media/voice/2cor43sllvd.mp3" aria-label="Listen (AI voice): …You being this calm actually scares me a little."></audio>
     </div>
       
     </details>
@@ -136,11 +150,13 @@
       <p class="zh"><b><span class="hans" lang="zh-Hans">我</span><span class="hant" lang="zh-Hant">我</span></b>：<span class="hans" lang="zh-Hans">能不能再给我一次机会？我可以 996，不，007！</span><span class="hant" lang="zh-Hant">能不能再給我一次機會？我可以 996，不，007！</span></p>
       <p class="py" lang="zh-Latn-pinyin">Néng bu néng zài gěi wǒ yí cì jīhuì? Wǒ kěyǐ jiǔ jiǔ liù, bù, líng líng qī!</p>
       <p class="en">Could you give me one more chance? I can do 996 — no, 007! (996: 9 a.m. to 9 p.m., six days a week; 007: round the clock, every day.)</p>
+      <audio controls preload="none" src="./media/voice/3poe20gkct.mp3" aria-label="Listen (AI voice): Could you give me one more chance? I can do 996 — no, 007! (996: 9 a.m. to 9 p.m., six days a week; 007: round the clock, every day.)"></audio>
     </div>
       <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">公司已经有很多 007 了，不缺你一个。</span><span class="hant" lang="zh-Hant">公司已經有很多 007 了，不缺你一個。</span></p>
       <p class="py" lang="zh-Latn-pinyin">Gōngsī yǐjīng yǒu hěn duō líng líng qī le, bù quē nǐ yí ge.</p>
       <p class="en">The company already has plenty of 007s. It won&#39;t miss one more.</p>
+      <audio controls preload="none" src="./media/voice/a70vou98v5.mp3" aria-label="Listen (AI voice): The company already has plenty of 007s. It won&#39;t miss one more."></audio>
     </div>
       
     </details>
@@ -159,6 +175,7 @@
       <p class="zh"><b><span class="hans" lang="zh-Hans">HR</span><span class="hant" lang="zh-Hant">HR</span></b>：<span class="hans" lang="zh-Hans">沉默就是同意。好，签字吧。</span><span class="hant" lang="zh-Hant">沉默就是同意。好，簽字吧。</span></p>
       <p class="py" lang="zh-Latn-pinyin">Chénmò jiù shì tóngyì. Hǎo, qiānzì ba.</p>
       <p class="en">Silence means yes. Right, sign here.</p>
+      <audio controls preload="none" src="./media/voice/xs55yu9odk.mp3" aria-label="Listen (AI voice): Silence means yes. Right, sign here."></audio>
     </div>
       
     </details>
@@ -168,21 +185,25 @@
       <p class="zh"><b><span class="hans" lang="zh-Hans">老周（电话）</span><span class="hant" lang="zh-Hant">老周（電話）</span></b>：<span class="hans" lang="zh-Hans">喂，兄弟！听说你被裁了？</span><span class="hant" lang="zh-Hant">喂，兄弟！聽說你被裁了？</span></p>
       <p class="py" lang="zh-Latn-pinyin">Wèi, xiōngdì! Tīngshuō nǐ bèi cái le?</p>
       <p class="en">Hey, bro! I hear you got laid off?</p>
+      <audio controls preload="none" src="./media/voice/z64qgsziv4.mp3" aria-label="Listen (AI voice): Hey, bro! I hear you got laid off?"></audio>
     </div>
   <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">我</span><span class="hant" lang="zh-Hant">我</span></b>：<span class="hans" lang="zh-Hans">……消息传得比我的代码部署还快。</span><span class="hant" lang="zh-Hant">……消息傳得比我的程式碼部署還快。</span></p>
       <p class="py" lang="zh-Latn-pinyin">…Xiāoxi chuán de bǐ wǒ de dàimǎ bùshǔ hái kuài.</p>
       <p class="en">…News travels faster than my code deploys.</p>
+      <audio controls preload="none" src="./media/voice/hwoz2ywjr5.mp3" aria-label="Listen (AI voice): …News travels faster than my code deploys."></audio>
     </div>
   <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">老周（电话）</span><span class="hant" lang="zh-Hant">老周（電話）</span></b>：<span class="hans" lang="zh-Hans">别难过！我这有个急活儿：日结三千，包吃包住，海边别墅！</span><span class="hant" lang="zh-Hant">別難過！我這有個急活兒：日結三千，包吃包住，海邊別墅！</span></p>
       <p class="py" lang="zh-Latn-pinyin">Bié nánguò! Wǒ zhè yǒu ge jí huór: rìjié sānqiān, bāo chī bāo zhù, hǎibiān biéshù!</p>
       <p class="en">Cheer up! I&#39;ve got a rush job: three thousand a day, paid daily, room and board, a villa by the sea!</p>
+      <audio controls preload="none" src="./media/voice/1y9q37a87nd.mp3" aria-label="Listen (AI voice): Cheer up! I&#39;ve got a rush job: three thousand a day, paid daily, room and board, a villa by the sea!"></audio>
     </div>
   <div class="line">
       <p class="zh"><b><span class="hans" lang="zh-Hans">老周（电话）</span><span class="hant" lang="zh-Hant">老周（電話）</span></b>：<span class="hans" lang="zh-Hans">去不去？一句话。</span><span class="hant" lang="zh-Hant">去不去？一句話。</span></p>
       <p class="py" lang="zh-Latn-pinyin">Qù bu qù? Yí jù huà.</p>
       <p class="en">In or out? Just say the word.</p>
+      <audio controls preload="none" src="./media/voice/12etbqqmgip.mp3" aria-label="Listen (AI voice): In or out? Just say the word."></audio>
     </div>
   <p>Three ways to answer:</p>
   <ul class="offers">
@@ -207,9 +228,9 @@
 
   <a class="cta hans" href="./?ref=mandarin-read&lang=zh-Hans">▶ Play the scene: free, in your browser</a>
   <a class="cta hant" href="./?ref=mandarin-read&lang=zh-Hant">▶ Play the scene in Traditional characters (<span lang="zh-Hant">繁體</span>): free, in your browser</a>
-  <p class="tip"><b>Tips.</b> The button opens the game in Chinese; it also plays in English (EN on the title screen). In the game you get 8 seconds to answer HR: on the title screen open <span class="hans" lang="zh-Hans">设置</span><span class="hant" lang="zh-Hant">設定</span> (settings) and switch off <span class="hans" lang="zh-Hans">限时选择</span><span class="hant" lang="zh-Hant">限時選擇</span> (timed choices) to read at your own pace. The <span lang="zh-Hans">简 / 繁</span> button on the title screen switches between Simplified and Traditional. The prologue and episode 1 are free.</p>
+  <p class="tip"><b>Tips.</b> The button opens the game in Chinese; it also plays in English (EN on the title screen). In the game you get 8 seconds to answer HR: on the title screen open <span class="hans" lang="zh-Hans">设置</span><span class="hant" lang="zh-Hant">設定</span> (settings) and switch off <span class="hans" lang="zh-Hans">限时选择</span><span class="hant" lang="zh-Hant">限時選擇</span> (timed choices) to read at your own pace. The voices are on: <span class="hans" lang="zh-Hans">配音</span><span class="hant" lang="zh-Hant">配音</span> on the game's bar, or <span class="hans" lang="zh-Hans">设置</span><span class="hant" lang="zh-Hant">設定</span> → <span class="hans" lang="zh-Hans">角色配音</span><span class="hant" lang="zh-Hant">角色配音</span>, turns them off. The <span lang="zh-Hans">简 / 繁</span> button on the title screen switches between Simplified and Traditional. The prologue and episode 1 are free.</p>
   <p class="en">Reading practice from a game, not a course or a certified level. The Chinese is the game's own text. The pinyin gives each syllable its dictionary tone, except <span lang="zh-Hans">一</span> and <span lang="zh-Hans">不</span>, which are marked as they are said before another tone. The English is a plain gloss.</p>
-  <footer>Oops! I&#39;m Just Here to Fix the Wi-Fi · Images and voices are AI-generated; all characters are fictional adults. · <a href="./about.html#en">About</a></footer>
+  <footer>Oops! I&#39;m Just Here to Fix the Wi-Fi · Images and voices are AI-generated; all characters are fictional adults. · <a href="./about-en.html">About</a></footer>
 </main>
 
 </body>

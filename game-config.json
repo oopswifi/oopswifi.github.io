@@ -39,8 +39,8 @@
   },
   "english": "full",
   "whatsNew": {
-    "version": "0.21.0",
-    "zh": "重玩可以跳过序章，手机竖着也好玩，另有近 200 处修正",
-    "en": "Replays can skip the prologue, phones play well upright, and nearly 200 fixes"
+    "version": "0.22.0",
+    "zh": "快捷栏一键关配音，⚔️ 比一比可以当面扫码了",
+    "en": "Voices off in one tap on the quick bar; ⚔️ challenges by QR code face to face"
   }
 }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QM3W+2GOA2Qg29VAlKvvDNzEbh4mNQfW/nWVEJsa9PI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-eAoK3/d0+NNVubqJJ77MWpyNdCoGvQ8+rJsVliZvToo='">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://oopswifi.github.io/index-en.html">
 <meta name="description" content="A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead: an interactive romantic comedy in your browser, with five women, timed choices and a hidden route. The prologue and episode 1 are free.">
@@ -46,7 +46,7 @@
 	});
 	return (mark < 0 ? rest : rest.slice(0, mark)) + q + (hash.length > 1 ? hash : own);
 }
-location.replace(shortTarget("/?lang=en", location.search || "?ref=en-typed", location.hash));</script>
+location.replace(shortTarget("/?lang=en", location.search || (document.referrer && document.referrer.indexOf(location.origin + "/") !== 0 ? "?ref=en-link" : "?ref=en-typed"), location.hash));</script>
 </head>
 <body><a href="/?lang=en">Play the game</a></body>
 </html>

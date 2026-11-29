@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-UEsHAk+ThKvES939R8JndCL2ie24SZLT/ub6/BQM8ww='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-5OQiN9qydIzOaZMJJCBXejjwu+Y4TcXFD/HjhQBT+sA='">
 <meta name="robots" content="noindex">
 <title>免费试玩 · 糟了！我只是来恋综修网线的</title>
     <meta name="color-scheme" content="only light">
@@ -25,8 +25,10 @@
 <a class="tab" href="/?ref=embed" target="_blank" rel="noopener">新标签页打开 ↗</a>
 <script>(function () {
   var a = document.getElementById('play');
+  var links = [a, document.querySelector('.tab')];
+  if (/[?&]from=press(?:&|$)/.test(location.search)) links.forEach(function (l) { l.href = l.href.replace('ref=embed', 'ref=press-embed'); });
   var lang = /[?&]lang=(zh-Hans|zh-Hant|en)(?:&|$)/.exec(location.search);
-  if (lang) [a, document.querySelector('.tab')].forEach(function (l) { l.href += '&lang=' + lang[1]; });
+  if (lang) links.forEach(function (l) { l.href += '&lang=' + lang[1]; });
   function fit() {
     var touch = matchMedia('(pointer: coarse)').matches;
     var short = Math.min(screen.width, screen.height);

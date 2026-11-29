@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-wxj6keiFuK5oajhIb8E9ILJ9Qt1usKKYarGk5ZCV4n4='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-BAzEhbGbATv/JESq82ndN37VJVda84ChSB0HW/CAow8='">
 <title>预告片 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="《糟了！我只是来恋综修网线的》43 秒实机预告：被裁员的程序员去恋综片场修网线，结果被总导演抓去当了男嘉宾。画面全部来自免费试玩的序章和第一集，浏览器打开就能玩。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -104,6 +104,10 @@
   <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
 <script>(function () {
+  if (/[?&]from=press(?:&|$)/.test(location.search)) {
+    var tagged = document.querySelectorAll('a[href^="./?ref=trailer-page"]');
+    for (var i = 0; i < tagged.length; i++) tagged[i].setAttribute('href', tagged[i].getAttribute('href').replace('ref=trailer-page', 'ref=press'));
+  }
   var v = document.querySelector('.player video');
   var end = document.getElementById('ended');
   function hide() { end.hidden = true; }
