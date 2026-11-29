@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-d6M1I7LOfSvIDePCNVosCqz/9iYFHIysRfAfSzUh2hM='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-UEsHAk+ThKvES939R8JndCL2ie24SZLT/ub6/BQM8ww='">
 <meta name="robots" content="noindex">
 <title>免费试玩 · 糟了！我只是来恋综修网线的</title>
-    <link rel="canonical" href="https://oopswifi.github.io/embed.html">
+    <meta name="color-scheme" content="only light">
+<link rel="canonical" href="https://oopswifi.github.io/embed.html">
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; background: #1a1026; font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
@@ -24,8 +25,12 @@
 <a class="tab" href="/?ref=embed" target="_blank" rel="noopener">新标签页打开 ↗</a>
 <script>(function () {
   var a = document.getElementById('play');
+  var lang = /[?&]lang=(zh-Hans|zh-Hant|en)(?:&|$)/.exec(location.search);
+  if (lang) [a, document.querySelector('.tab')].forEach(function (l) { l.href += '&lang=' + lang[1]; });
   function fit() {
-    var small = innerWidth < 560 || innerHeight < 300;
+    var touch = matchMedia('(pointer: coarse)').matches;
+    var short = Math.min(screen.width, screen.height);
+    var small = innerWidth < 560 || innerHeight < 300 || (touch && (short < 600 || innerHeight > 0.9 * short));
     if (small) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
     document.documentElement.className = small ? 'small' : '';
   }

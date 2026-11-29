@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
 <title>Oops! I'm Just Here to Fix the Wi-Fi · A dating-show comedy in your browser, free demo</title>
     <meta name="description" content="A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead: an interactive romantic comedy in your browser, with five women, timed choices and a hidden route. The prologue and episode 1 are free." itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/index-en.html">
     <link rel="alternate" hreflang="x-default" href="https://oopswifi.github.io/">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/">
@@ -44,17 +45,24 @@
   .cover { display: block; width: 100%; height: auto; border-radius: 14px; }
   h1 { margin: 18px 0 8px; font-size: 28px; line-height: 1.35; }
   .lead { margin: 0 0 6px; font-size: 18px; line-height: 1.7; color: #dee2e6; }
-  .cta { display: block; margin: 22px 0 18px; padding: 16px; border-radius: 999px; background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; text-align: center; font-size: 20px; font-weight: 700; text-decoration: none; }
+  .cta { display: block; margin: 22px 0 18px; padding: 16px; border-radius: 999px; background: #c2255c; color: #fff; text-align: center; font-size: 20px; font-weight: 700; text-decoration: none; }
   ul { margin: 0 0 16px; padding-left: 22px; line-height: 1.8; color: #ced4da; }
   .summary { line-height: 1.7; color: #adb5bd; font-size: 15px; }
   .more { line-height: 2; color: #adb5bd; }
   .more a, footer a { color: #ffd43b; }
   footer { margin-top: 24px; color: #868e96; font-size: 13px; text-align: center; }
+  @media (orientation: landscape) and (max-height: 500px) {
+    main { display: flex; flex-direction: column; }
+    .cover { max-height: 36vh; object-fit: cover; }
+    h1 { margin: 10px 0 4px; font-size: 24px; }
+    .cta { margin: 10px 0 14px; padding: 12px; }
+    main > .lead, main > ul, main > .summary, main > .more, main > footer { order: 1; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <nav class="langs" aria-label="简体 / 繁體 / English"><a href="./?ref=home-en&amp;lang=zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体</a><a href="./index-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體</a><a href="./index-en.html" hreflang="en" lang="en" aria-current="page">English</a></nav>
+  <nav class="langs" aria-label="Language"><a href="./?ref=home-en&amp;lang=zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体</a><a href="./index-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體</a><a href="./index-en.html" hreflang="en" lang="en" aria-current="page">English</a></nav>
   <img class="cover" src="./og-cover.jpg" width="1200" height="630" alt="Oops! I&#39;m Just Here to Fix the Wi-Fi: the five women of the show together">
   <h1>Oops! I&#39;m Just Here to Fix the Wi-Fi</h1>
   <p class="lead">A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead: an interactive romantic comedy in your browser, with five women, timed choices and a hidden route. The prologue and episode 1 are free.</p>
@@ -62,12 +70,13 @@
   <ul>
     <li>The prologue and episode 1 are free: play in the browser of a phone (in landscape) or a computer, with no download and no account. Saves stay in your browser.</li>
     <li>The game is in English; EN / <span lang="zh-Hans">简</span> / <span lang="zh-Hant">繁</span> on the title screen or in Settings switches to Simplified or Traditional Chinese at any time.</li>
+    <li>Voices: AI voice acting in Chinese, on by default: every character in the prologue and episode 1, and the women's lines in the full game. Turn off Character Voices in Settings if you'd rather read.</li>
     <li>The full game is a one-time activation code (US$1): episode 2 through the finale, the special and every ending. Your demo progress carries over.</li>
     <li>Contains romance scenes (swimwear, kissing); no nudity or sexual content.</li>
   </ul>
   <p class="summary">Oops! I&#39;m Just Here to Fix the Wi-Fi (<span lang="zh-Hans">糟了！我只是来恋综修网线的</span>) is an interactive romantic comedy (visual novel) by the independent developer iCodeWoods, in English, Simplified Chinese and Traditional Chinese, played in a phone or desktop web browser with no download or account. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male contestant: 5 women and a hidden route, timed choices, 28 endings. The prologue and episode 1 are free; the full game is a one-time US$1 activation code (Payhip). The images are AI-generated, and so is the Chinese voice acting (on by default, every character in the prologue and episode 1, the women&#39;s lines in the full game); the story and code were written by the developer with an AI assistant. All characters are fictional adults. Contains romance scenes (swimwear, kissing); no nudity or sexual content. Website: https://oopswifi.github.io/</p>
   <p class="more">More: <a href="./choice-en.html">“You. Single?”</a> · <a href="./about-en.html">About &amp; buying</a></p>
-  <footer>Oops! I&#39;m Just Here to Fix the Wi-Fi · Images are AI-generated · All characters are adults; the story is fiction · <a href="./about-en.html">About</a></footer>
+  <footer>Oops! I&#39;m Just Here to Fix the Wi-Fi · Images and voices are AI-generated · All characters are adults; the story is fiction · <a href="./about-en.html">About</a></footer>
 </main>
 
 </body>

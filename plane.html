@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-Sbg0wEb1/aPjkpXsosO6tY8tscgw4LeBKA1lEN5TXYc='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-4073MUH7xR4zpsRA2dYRCsrF0FG+y+65APcDdX+7s1s='">
 <title>折一架海风纸飞机 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="恋综别墅的夜里，每个人都会往一个阳台扔一架纸飞机。挑一句心里话，折一架送给朋友。来自《糟了！我只是来恋综修网线的》，序章和第一集免费，浏览器打开就能玩。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/plane.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/plane.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/plane-hant.html">
@@ -46,7 +47,7 @@
   [role=radio] { padding: 11px 14px; min-height: 46px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 12px; background: rgba(20, 24, 44, .72); color: #f1f3f5; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
   [role=radio][aria-checked=true] { border-color: #ffd43b; background: rgba(255, 212, 59, .16); }
   .btn { display: block; width: 100%; margin: 12px 0 0; padding: 14px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
-  .go { background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; }
+  .go { background: #c2255c; color: #fff; }
   .soft { background: rgba(255, 255, 255, .14); color: #fff; }
   .out { margin-top: 14px; padding: 12px; border-radius: 12px; background: rgba(20, 24, 44, .85); }
   .out[hidden], #after[hidden] { display: none; }
@@ -55,16 +56,18 @@
   .row { display: flex; gap: 8px; } .row .btn { margin-top: 8px; font-size: 15px; padding: 11px; }
   .small { font-size: 12px; color: #adb5bd; }
   .hint { margin: 18px 0 8px; text-align: center; color: #dee2e6; }
-  .stage { position: relative; display: block; width: 100%; height: 360px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 800px; }
+  .stage { position: relative; display: block; width: 100%; height: 360px; margin: 0; padding: 0; cursor: pointer; perspective: 800px; }
+  .unfold { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .unfold[hidden] { display: none; }
   .plane { position: absolute; left: 50%; top: 38%; width: 150px; margin: -50px 0 0 -75px; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45)); transition: transform .5s, opacity .5s; }
   .fly .plane { animation: glide 2.8s cubic-bezier(.25, .7, .3, 1) both, bob 3.2s ease-in-out 2.8s infinite; }
   @keyframes glide { 0% { transform: translate(-70vw, -40vh) rotate(-14deg) scale(.5); opacity: 0; } 20% { opacity: 1; } 65% { transform: translate(12vw, 6vh) rotate(8deg) scale(.9); } 100% { transform: none; } }
   @keyframes bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
   .open .plane { animation: none; transform: scale(.2) rotate(30deg); opacity: 0; }
-  .paper { position: absolute; left: 6%; right: 6%; top: 12%; padding: 26px 22px 20px; border-radius: 4px; color: #343a40; text-align: left;
+  .paper { position: absolute; left: 6%; right: 6%; top: 12%; margin: 0; padding: 26px 22px 20px; border-radius: 4px; color: #343a40; text-align: left; visibility: hidden;
     background: linear-gradient(90deg, transparent 49.6%, rgba(0, 0, 0, .07) 50%, transparent 50.4%), linear-gradient(transparent 49.6%, rgba(0, 0, 0, .06) 50%, transparent 50.4%), #fbf8f1;
     box-shadow: 0 18px 40px rgba(0, 0, 0, .5); opacity: 0; transform: rotateX(75deg) scale(.4); transition: transform .8s cubic-bezier(.2, .8, .2, 1) .15s, opacity .4s .15s; }
-  .open .paper { opacity: 1; transform: none; }
+  .open .paper { opacity: 1; transform: none; visibility: visible; }
   .msg, .from { display: block; }
   .msg { margin: 0; font-family: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "DFKai-SB", serif; font-size: 23px; line-height: 1.7; }
   .from { margin: 14px 0 0; text-align: right; font-size: 14px; color: #868e96; }
@@ -110,13 +113,13 @@
   </section>
   <section id="sea" hidden>
     <p id="hint" class="hint" data-open="海风把它吹开了。">有一架纸飞机，落在了你的阳台上。点一下，打开它。</p>
-    <button id="catch" class="stage" type="button" aria-expanded="false" aria-label="打开纸飞机"><svg class="plane" viewBox="0 0 120 80" aria-hidden="true"><path d="M2 40 118 4 60 76 50 50Z" fill="#fff"/><path d="M118 4 50 50 60 76Z" fill="#d6dee8"/><path d="M50 50 118 4" stroke="#b8c4d2" stroke-width="1.5"/></svg><span class="paper"><span id="msg" class="msg"></span><span id="from" class="from"></span></span></button>
+    <div id="catch" class="stage"><button id="unfold" class="unfold" type="button" aria-expanded="false" aria-controls="paper" aria-label="打开纸飞机"><svg class="plane" viewBox="0 0 120 80" aria-hidden="true"><path d="M2 40 118 4 60 76 50 50Z" fill="#fff"/><path d="M118 4 50 50 60 76Z" fill="#d6dee8"/><path d="M50 50 118 4" stroke="#b8c4d2" stroke-width="1.5"/></svg></button><p id="paper" class="paper" tabindex="-1"><span id="msg" class="msg"></span><span id="from" class="from"></span></p></div>
     <div id="after" hidden>
       <a class="btn go" href="./?ref=plane&lang=zh-Hans">▶ 去《心跳海岸线》看看这架纸飞机的故事（免费试玩）</a>
       <a class="btn soft" href="./plane.html">✈️ 回折一架纸飞机</a>
     </div>
   </section>
-  <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
+  <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
 <script>(function () {
   var NOTES = ["今晚早点睡。","别墅的 Wi-Fi 修到满格了，但看到你还是会掉线。","鸡腿很好吃。谢谢你。","今天也很努力了。剩下的 bug，明天再修。","明晚 solo，我不会让着你。","海风很大，想到你，就折了这一架。","信号满格，想你也满格。","这周辛苦了。周末记得好好休息。"];
@@ -134,14 +137,21 @@
     $('from').textContent = sign;
     // The other script shows the same plane.
     Array.prototype.forEach.call(document.querySelectorAll('.langs a'), function (a) { a.search = location.search; });
+    // The plane is the button; the note is a paragraph beside it, hidden until it opens, then given the focus so that a
+    // screen reader reads it (#1032). With reduced motion it is open at once and there is no button left.
     var stage = $('catch');
-    var open = function () {
+    var plane = $('unfold');
+    var open = function (calm) {
+      if (stage.classList.contains('open')) return;
       stage.classList.add('open');
-      stage.setAttribute('aria-expanded', 'true');
       $('after').hidden = false;
       $('hint').textContent = $('hint').getAttribute('data-open');
+      if (calm === true) { plane.hidden = true; return; }
+      plane.setAttribute('aria-expanded', 'true');
+      $('paper').focus({ preventScroll: true });
+      setTimeout(function () { plane.hidden = true; }, 600);
     };
-    if (reduce) open();
+    if (reduce) open(true);
     else {
       stage.classList.add('fly');
       stage.addEventListener('click', open);

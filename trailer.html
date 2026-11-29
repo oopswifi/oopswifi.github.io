@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-wxj6keiFuK5oajhIb8E9ILJ9Qt1usKKYarGk5ZCV4n4='">
 <title>预告片 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="《糟了！我只是来恋综修网线的》43 秒实机预告：被裁员的程序员去恋综片场修网线，结果被总导演抓去当了男嘉宾。画面全部来自免费试玩的序章和第一集，浏览器打开就能玩。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/trailer.html">
     <meta name="theme-color" content="#14151f">
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -41,8 +42,14 @@
   a { color: #74c0fc; }
   h1 { margin: 4px 0 2px; font-size: clamp(21px, 4.4vw, 30px); line-height: 1.35; }
   .sub { margin: 0 0 12px; color: #adb5bd; font-size: 14px; }
+  /* #1047: never taller than the screen, so a phone held sideways shows the whole frame and the player's controls. */
+  .player { position: relative; max-width: calc((100vh - 16px) * 16 / 9); max-width: calc((100svh - 16px) * 16 / 9); margin: 0 auto; }
   video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
-  .cta { display: block; margin: 18px 0 10px; padding: 15px 16px; border-radius: 999px; background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; text-align: center; font-size: 18px; font-weight: 700; text-decoration: none; }
+  /* #919: the end screen over the last frame; it appears without motion. */
+  .ended { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; border-radius: 12px; background: rgba(20, 21, 31, .8); text-align: center; }
+  .ended[hidden] { display: none; }
+  .ended a { padding: 12px 22px; border-radius: 999px; background: #c2255c; color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .cta { display: block; margin: 18px 0 10px; padding: 15px 16px; border-radius: 999px; background: #c2255c; color: #fff; text-align: center; font-size: 18px; font-weight: 700; text-decoration: none; }
   h2 { margin: 28px 0 8px; font-size: 19px; color: #ffd43b; }
   ol { margin: 0; padding: 0; list-style: none; }
   ol li { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid #2b2d3b; }
@@ -54,14 +61,20 @@
 </head>
 <body>
 <main>
-  <p class="crumb"><a href="./?ref=trailer-page&lang=zh-Hans">糟了！我只是来恋综修网线的</a> · <a href="./press.html">媒体资料</a> · <a href="./about.html">关于</a></p>
+  <p class="crumb"><a href="./?ref=trailer-page&lang=zh">糟了！我只是来恋综修网线的</a> · <a href="./press.html">媒体资料</a> · <a href="./about.html">关于</a></p>
   <h1>《糟了！我只是来恋综修网线的》预告片</h1>
   <p class="sub">43 秒 · 游戏实机录屏 · 画面由 AI 生成</p>
+  <div class="player">
   <video controls preload="none" playsinline poster="./trailer/poster.jpg" width="1280" height="720">
     <source src="./trailer/trailer.mp4" type="video/mp4">
     <a href="./trailer/trailer.mp4">下载预告片（MP4）</a>
   </video>
-  <a class="cta" href="./?ref=trailer-page&lang=zh-Hans">▶ 免费试玩序章和第一集</a>
+  <div id="ended" class="ended" role="group" aria-label="预告片放完了" hidden>
+    <a href="./?ref=trailer-page&lang=zh">▶ 免费试玩序章和第一集</a>
+    <button type="button" id="again">↻ 再看一遍</button>
+  </div>
+  </div>
+  <a class="cta" href="./?ref=trailer-page&lang=zh">▶ 免费试玩序章和第一集</a>
   <p>《糟了！我只是来恋综修网线的》43 秒实机预告：被裁员的程序员去恋综片场修网线，结果被总导演抓去当了男嘉宾。画面全部来自免费试玩的序章和第一集，浏览器打开就能玩。</p>
   <h2>字幕</h2>
   <ol class="captions">
@@ -85,11 +98,30 @@
   <h2>关于这段视频</h2>
   <ul>
     <li>画面是免费试玩部分（标题画面、序章和第一集）的实机录屏，最后一幕是游戏封面。音乐和音效来自游戏本身。</li>
-    <li>画面由 AI 生成；本作所有角色均为成年人，剧情纯属虚构。本作含暧昧和亲密情节（泳装、吻戏），无裸露。</li>
+    <li>画面和配音由 AI 生成；本作所有角色均为成年人，剧情纯属虚构。本作含暧昧和亲密情节（泳装、吻戏），无裸露。</li>
     <li>直播、视频和转载的说明见<a href="./press.html">媒体与主播资料</a>；<a href="./trailer/trailer.mp4" download>下载这段预告片（MP4，1280×720）</a>。</li>
   </ul>
-  <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
+  <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
-
+<script>(function () {
+  var v = document.querySelector('.player video');
+  var end = document.getElementById('ended');
+  function hide() { end.hidden = true; }
+  v.addEventListener('ended', function () {
+    if (document.fullscreenElement === v && document.exitFullscreen) document.exitFullscreen();
+    else if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen();
+    end.hidden = false;
+    end.querySelector('a').focus({ preventScroll: true });
+  });
+  v.addEventListener('play', hide);
+  v.addEventListener('seeking', hide);
+  document.getElementById('again').addEventListener('click', function () {
+    hide();
+    v.currentTime = 0;
+    var playing = v.play();
+    if (playing && playing.catch) playing.catch(function () {});
+    v.focus({ preventScroll: true });
+  });
+})();</script>
 </body>
 </html>

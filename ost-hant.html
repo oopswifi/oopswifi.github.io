@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-Lx4bz821AHajbeHC4yYZEpAb3e4tCabcg0LA9CDwzk8='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-xBTsj2DAIW/ok6tvyPICDMPtWo/iLkM1OOZVws7gMLM='">
 <title>修網線電臺 · 糟了！我只是來戀綜修網線的</title>
     <meta name="description" content="「修網線電臺」：《糟了！我只是來戀綜修網線的》的遊戲原聲，在瀏覽器裡即時合成的 8 首合成器 BGM，配一個 25 分鐘番茄鐘，寫程式碼、自習的時候開著。點一下才出聲。序章和第一集免費試玩。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/ost-hant.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/ost.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/ost-hant.html">
@@ -52,7 +53,7 @@
   .now b { display: block; margin-top: 2px; font-size: 21px; color: #fff; }
   .controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 12px 0 8px; }
   .controls button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 20px; cursor: pointer; }
-  .controls .big { width: 72px; height: 72px; background: linear-gradient(135deg, #f06595, #ff922b); font-size: 28px; }
+  .controls .big { width: 72px; height: 72px; background: #c2255c; font-size: 28px; }
   .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .vol { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 200px; }
   .vol input { flex: 1; min-width: 0; accent-color: #f06595; }
@@ -70,7 +71,7 @@
   #pomo-done { margin: 8px 0 0; text-align: center; color: #ffd43b; }
   #pomo-done[hidden], #app[hidden] { display: none; }
   .note { color: #adb5bd; font-size: 14px; }
-  .go { display: block; padding: 14px 16px; border-radius: 16px; background: linear-gradient(90deg, rgba(240,101,149,.92), rgba(255,146,43,.92)); color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
+  .go { display: block; padding: 14px 16px; border-radius: 16px; background: #c2255c; color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
   footer { margin-top: 24px; color: #868e96; font-size: 13px; text-align: center; }
   footer a { color: #ced4da; }
 </style>
@@ -93,6 +94,7 @@
       <div class="row">
         <label class="vol">🔈 <input id="vol" type="range" min="0" max="100" value="60" aria-label="音量"> 🔊</label>
         <button id="rain-btn" class="chip" type="button" aria-pressed="false">🌧 雨聲</button>
+        <button id="loop-btn" class="chip" type="button" aria-pressed="false">🔁 單曲循環</button>
       </div>
     </section>
     <ol id="tracks" aria-label="曲目"></ol>
@@ -104,9 +106,9 @@
       <p id="pomo-done" role="status" hidden></p>
     </section>
   </div>
-  <p class="note">音樂和遊戲裡一樣，由程式在你的瀏覽器裡即時合成：沒有音訊檔案，也沒有版權音樂。切到別的分頁也會接著放。</p>
+  <p class="note">音樂和遊戲裡一樣，由程式在你的瀏覽器裡即時合成：沒有音訊檔案，也沒有版權音樂。切到別的分頁也會接著放。每首放 4 分鐘換下一首，想一直聽這一首就點「🔁 單曲循環」。</p>
   <a class="go" href="./?ref=ost&lang=zh-Hant">來自互動戀愛喜劇《糟了！我只是來戀綜修網線的》 · 序章 + 第一集免費試玩 ▶</a>
-  <footer>糟了！我只是來戀綜修網線的 · 畫面由 AI 生成 · 本作所有角色均為成年人，劇情純屬虛構 · <a href="./about.html#zh-hant">關於</a></footer>
+  <footer>糟了！我只是來戀綜修網線的 · 畫面和配音由 AI 生成 · 本作所有角色均為成年人，劇情純屬虛構 · <a href="./about.html#zh-hant">關於</a></footer>
 </main>
 <script>(function () {
 
@@ -117,6 +119,8 @@
                                                       
                    
                  
+                                                                                                     
+                
  
 const N = (name        ) => {
   const m = /^([A-G])(#|b)?(\d)$/.exec(name) ;
@@ -129,9 +133,9 @@ const MOODS                                         = {
   daily: { bpm: 112, style: 'pluck', drums: 2, chords: [chord('F2', 'A3', 'C4', 'E4'), chord('G2', 'B3', 'D4', 'G4'), chord('E2', 'G3', 'B3', 'D4'), chord('A2', 'C4', 'E4', 'G4')] },
   comedy: { bpm: 136, style: 'bounce', drums: 2, chords: [chord('C3', 'C4', 'E4', 'G4'), chord('F2', 'C4', 'F4', 'A4'), chord('G2', 'B3', 'D4', 'G4'), chord('C3', 'C4', 'E4', 'G4')] },
   romance: { bpm: 78, style: 'arp', drums: 0, bell: true, chords: [chord('F2', 'A3', 'C4', 'E4'), chord('E2', 'G3', 'B3', 'D4'), chord('D2', 'F3', 'A3', 'C4'), chord('C2', 'E3', 'G3', 'B3')] },
-  night: { bpm: 68, style: 'pad', drums: 0, bell: true, chords: [chord('A2', 'C4', 'E4', 'B4'), chord('F2', 'A3', 'C4', 'E4'), chord('C3', 'E3', 'G3', 'D4'), chord('G2', 'B3', 'D4', 'A4')] },
+  night: { bpm: 68, style: 'pad', drums: 0, bell: true, trim: 0.53, chords: [chord('A2', 'C4', 'E4', 'B4'), chord('F2', 'A3', 'C4', 'E4'), chord('C3', 'E3', 'G3', 'D4'), chord('G2', 'B3', 'D4', 'A4')] },
   tension: { bpm: 120, style: 'pulse', drums: 1, chords: [chord('D2', 'D3', 'F3', 'A3'), chord('Bb1', 'D3', 'F3', 'Bb3'), chord('G1', 'D3', 'G3', 'Bb3'), chord('A1', 'C#3', 'E3', 'A3')] },
-  sad: { bpm: 64, style: 'pad', drums: 0, chords: [chord('A2', 'C4', 'E4'), chord('F2', 'A3', 'C4'), chord('C3', 'E3', 'G3'), chord('G2', 'B3', 'D4')] },
+  sad: { bpm: 64, style: 'pad', drums: 0, trim: 0.67, chords: [chord('A2', 'C4', 'E4'), chord('F2', 'A3', 'C4'), chord('C3', 'E3', 'G3'), chord('G2', 'B3', 'D4')] },
   ending: { bpm: 88, style: 'arp', drums: 1, bell: true, chords: [chord('C3', 'E4', 'G4', 'C5'), chord('G2', 'D4', 'G4', 'B4'), chord('A2', 'C4', 'E4', 'A4'), chord('F2', 'A3', 'C4', 'F4')] },
 };
 const hz = (m        ) => 440 * Math.pow(2, (m - 69) / 12);
@@ -161,16 +165,38 @@ class AudioEngine {
           voiceVolume = 0;
   /** Test hook: told about every music change and every sound effect played (scripts/promo-video.mjs). */
   onEvent                                                       = null;
-  /** Must be called from a user gesture (browser autoplay policy). */
+  /** This browser has no Web Audio, or refused a context (#987): the game plays silent. */
+  unavailable = false;
+  /**
+   * Must be called from a user gesture (browser autoplay policy). Never throws (#987): Lockdown Mode on an iPhone, iPad or
+   * Mac has no Web Audio, and a browser may refuse a context; the game then plays silent, and the tap that called this
+   * still does what it is for.
+   */
   unlock() {
     if (this.ctx) { this.wake(); return; }
-    const ctx = new AudioContext();
+    if (this.unavailable) return;
+    let ctx              ;
+    try {
+      const Ctx                                  = window.AudioContext ?? (window                                                           ).webkitAudioContext;
+      if (!Ctx) throw new Error('no Web Audio');
+      ctx = new Ctx();
+      this.build(ctx);
+    } catch {
+      this.unavailable = true;
+      return;
+    }
     this.ctx = ctx;
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') void ctx.suspend().catch(() => {});
       else this.wake();
     });
     for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown']) window.addEventListener(type, () => this.wake(), { capture: true, passive: true });
+    const pending = this.mood;
+    this.mood = 'none';
+    if (pending !== 'none') this.playBgm(pending);
+  }
+  /** The buses, from the music, effects and voices through the master to the speakers. */
+          build(ctx              ) {
     this.master = ctx.createGain();
     this.master.gain.value = 0.9;
     const comp = ctx.createDynamicsCompressor();
@@ -189,9 +215,6 @@ class AudioEngine {
     this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = this.noise.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    const pending = this.mood;
-    this.mood = 'none';
-    if (pending !== 'none') this.playBgm(pending);
   }
   /** `voice`: the volume of the spoken lines' recordings, 0 while 角色配音 is off. */
   setVolumes(bgm        , sfx        , voice = this.voiceVolume) {
@@ -203,6 +226,7 @@ class AudioEngine {
       this.sfxBus.gain.setTargetAtTime(sfx, this.ctx.currentTime, 0.05);
       this.voiceBus.gain.setTargetAtTime(voice, this.ctx.currentTime, 0.05);
     }
+    this.runScheduler();
     this.wake();
   }
   /** Where a spoken line's recording plays (src/engine/voice.ts); null before the first tap or key. */
@@ -241,12 +265,21 @@ class AudioEngine {
     if (mood === 'none') return;
     const g = ctx.createGain();
     g.gain.value = 0;
-    g.gain.setTargetAtTime(1, ctx.currentTime + 0.3, 0.5);
+    g.gain.setTargetAtTime(MOODS[mood].trim ?? 1, ctx.currentTime + 0.3, 0.5);
     g.connect(this.bgmBus);
     this.moodGain = g;
     this.step = 0;
     this.nextTime = ctx.currentTime + 0.35;
-    this.timer = window.setInterval(() => this.schedule(), 30);
+    this.runScheduler();
+  }
+  /**
+   * The music's notes are made 30 ms at a time while there is a mood to hear; with the music at 0 the scheduler sleeps
+   * (#963), so an idle phone wakes for nothing, and once the volume comes back it goes on in step.
+   */
+          runScheduler() {
+    const on = !!this.ctx && this.mood !== 'none' && !!this.moodGain && this.bgmVolume > 0;
+    if (on && !this.timer) this.timer = window.setInterval(() => this.schedule(), 30);
+    else if (!on && this.timer) { clearInterval(this.timer); this.timer = null; }
   }
           schedule() {
     const ctx = this.ctx;
@@ -263,6 +296,8 @@ class AudioEngine {
           playStep(def         , step        , t        , sd        , out          ) {
     const bar = Math.floor(step / 8) % def.chords.length;
     const s = step % 8;
+    const pass = Math.floor(step / (8 * def.chords.length)) % 4;
+    const rest = pass === 2;
     const ch = def.chords[bar];
     const root = ch[0];
     const upper = ch.slice(1);
@@ -273,30 +308,32 @@ class AudioEngine {
     switch (def.style) {
       case 'arp': {
         const seq = [0, 1, 2, 1, 0, 2, 1, upper.length - 1];
-        this.pluck(upper[seq[s] % upper.length] + 12, t, out, 0.07);
+        if (!rest || s % 2 === 0) this.pluck(upper[seq[pass === 1 ? 7 - s : s] % upper.length] + 12, t, out, 0.07);
         break;
       }
       case 'pluck':
-        if ([0, 3, 6].includes(s)) upper.forEach((n) => this.pluck(n + 12, t, out, 0.035));
+        if ((rest ? [0] : pass === 1 ? [0, 2, 5] : [0, 3, 6]).includes(s)) upper.forEach((n) => this.pluck(n + 12, t, out, 0.035));
         if (s === 4) this.bass(root + 7, t, sd * 2, out);
         break;
       case 'bounce':
-        if (s % 2 === 1) upper.forEach((n) => this.pluck(n + 12, t, out, 0.04));
-        if (s % 2 === 0) this.bass(s % 4 === 0 ? root : root + 7, t, sd * 0.9, out);
+        if (s % 2 === 1 && !(rest && s % 4 === 1)) upper.forEach((n) => this.pluck(n + 12, t, out, 0.04));
+        if (s % 2 === 0) this.bass(s % 4 === 0 ? root : root + (pass === 1 ? 12 : 7), t, sd * 0.9, out);
         break;
       case 'pad':
-        if (s === 4) this.pluck(upper[(bar + 1) % upper.length] + 24, t, out, 0.035);
+        if (s === 4) this.pluck(upper[(bar + 1 + pass) % upper.length] + 24, t, out, 0.035);
+        if (pass === 3 && s === 7) this.pluck(upper[0] + 24, t, out, 0.03);
         break;
       case 'pulse':
         this.bass(root, t, sd * 0.8, out);
-        if (s === 0 || s === 5) this.pluck(upper[s % upper.length] + 12, t, out, 0.04);
+        if ((rest ? [0] : pass === 1 ? [0, 3, 6] : [0, 5]).includes(s)) this.pluck(upper[s % upper.length] + 12, t, out, 0.04);
         break;
     }
-    if (def.bell && s === 2 && bar % 2 === 0) this.bell(upper[upper.length - 1] + 24, t, out);
-    if (def.drums >= 1) {
+    if (def.bell && s === 2 && (bar % 2 === 0 || pass === 3)) this.bell(upper[upper.length - 1] + 24, t, out);
+    if (def.drums >= 1 && !rest) {
       if (s === 0 || (def.drums === 2 && s === 4)) this.kick(t, out);
       if (def.drums === 2 && (s === 2 || s === 6)) this.snare(t, out);
       if (s % 2 === 1) this.hat(t, out, def.drums === 2 ? 0.05 : 0.03);
+      if (pass === 3 && bar === def.chords.length - 1 && s >= 5) this.snare(t + sd / 2, out);
     }
   }
           env(g          , t        , a        , peak        , release        ) {
@@ -425,7 +462,7 @@ class AudioEngine {
   }
 }
 
-  var D = {"tracks":[{"mood":"title","name":"片頭 · 心跳海岸線","src":"./media/shots/plate_villa_ext_night.webp"},{"mood":"daily","name":"日常 · 海邊別墅","src":"./media/shots/plate_villa_ext_day.webp"},{"mood":"comedy","name":"搞笑 · 深夜嘉賓群","src":"./media/shots/plate_bedroom.webp"},{"mood":"romance","name":"心動 · 心率一百一十二","src":"./media/shots/plate_balcony_night.webp"},{"mood":"night","name":"深夜 · 客廳的海","src":"./media/shots/plate_living_night.webp"},{"mood":"tension","name":"緊張 · 八秒抉擇","src":"./media/shots/plate_office.webp"},{"mood":"sad","name":"低落 · 下雨的街口","src":"./media/shots/plate_street_night.webp"},{"mood":"ending","name":"片尾 · 海風與紙飛機","src":"./media/shots/plate_balcony_night.webp"}],"focus":1500,"rest":300};
+  var D = {"tracks":[{"mood":"title","name":"片頭 · 心跳海岸線","src":"./media/shots/plate_villa_ext_night.webp"},{"mood":"daily","name":"日常 · 海邊別墅","src":"./media/shots/plate_villa_ext_day.webp"},{"mood":"comedy","name":"搞笑 · 深夜嘉賓群","src":"./media/shots/plate_bedroom.webp"},{"mood":"romance","name":"心動 · 心率一百一十二","src":"./media/shots/plate_balcony_night.webp"},{"mood":"night","name":"深夜 · 客廳的海","src":"./media/shots/plate_living_night.webp"},{"mood":"tension","name":"緊張 · 八秒抉擇","src":"./media/shots/plate_office.webp"},{"mood":"sad","name":"低落 · 下雨的街口","src":"./media/shots/plate_street_night.webp"},{"mood":"ending","name":"片尾 · 海風與紙飛機","src":"./media/shots/plate_balcony_night.webp"}],"focus":1500,"rest":300,"track":240};
   var $ = function (id) { return document.getElementById(id); };
   var engine = new AudioEngine();
   var vol = 0.6;
@@ -462,13 +499,23 @@ class AudioEngine {
     $('play').textContent = playing ? '⏸' : '▶';
     $('play').setAttribute('aria-label', playing ? '暫停' : '播放');
   }
+  // The radio moves on to the next track every few minutes, like a radio, unless 🔁 單曲循環 holds the one playing (#772).
+  var loop = false;
+  var moveAt = 0;
   function play(k) {
     unlock();
     show(k);
     engine.playBgm(D.tracks[current].mood);
     playing = true;
+    moveAt = Date.now() + D.track * 1000;
     state();
   }
+  setInterval(function () { if (playing && !loop && Date.now() >= moveAt) play(current + 1); }, 1000);
+  $('loop-btn').addEventListener('click', function () {
+    loop = !loop;
+    moveAt = Date.now() + D.track * 1000;
+    $('loop-btn').setAttribute('aria-pressed', String(loop));
+  });
   function pause() {
     engine.playBgm('none');
     playing = false;

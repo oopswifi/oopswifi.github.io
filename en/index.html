@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-kkYVOb4AEQx1tzLMojVEjx6pKZKJ0RVY1Ce8ROa5C5o='">
+<meta name="color-scheme" content="only light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QM3W+2GOA2Qg29VAlKvvDNzEbh4mNQfW/nWVEJsa9PI='">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://oopswifi.github.io/index-en.html">
 <meta name="description" content="A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead: an interactive romantic comedy in your browser, with five women, timed choices and a hidden route. The prologue and episode 1 are free.">
@@ -21,7 +22,7 @@
 <meta name="twitter:title" content="Oops! I'm Just Here to Fix the Wi-Fi · A dating-show comedy in your browser, free demo">
 <meta name="twitter:description" content="A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead: an interactive romantic comedy in your browser, with five women, timed choices and a hidden route. The prologue and episode 1 are free.">
 <meta name="twitter:image" content="https://oopswifi.github.io/og-cover.jpg">
-<noscript><meta http-equiv="refresh" content="0;url=../?lang=en"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=/?lang=en"></noscript>
 <title>Oops! I'm Just Here to Fix the Wi-Fi</title>
 <script>function shortTarget(target, search, hash) {
 	var cut = target.indexOf("#");
@@ -29,12 +30,23 @@
 	var rest = cut < 0 ? target : target.slice(0, cut);
 	var mark = rest.indexOf("?");
 	var q = search.length > 1 ? search : "";
+	var lang = /([?&])lang=([^&]*)/.exec(q);
+	if (lang) {
+		var v = "";
+		try {
+			v = decodeURIComponent(lang[2].replace(/\+/g, " "));
+		} catch (e) {
+			v = "";
+		}
+		v = v.trim().replace(/[^A-Za-z]+$/, "").replace(/_/g, "-");
+		if (!/^(?:zh|hans|hant|zh-(?:hans|hant)(?:-[a-z]+)?|zh-(?:cn|sg|my|tw|hk|mo)|en(?:-[a-z]+)?)$/i.test(v)) q = q.replace(lang[0], lang[1] === "?" ? "?" : "").replace("?&", "?").replace(/^\?$/, "");
+	}
 	(mark < 0 ? "" : rest.slice(mark + 1)).split("&").forEach(function(p) {
 		if (p && !new RegExp("[?&]" + p.split("=")[0] + "=").test(q)) q += (q ? "&" : "?") + p;
 	});
 	return (mark < 0 ? rest : rest.slice(0, mark)) + q + (hash.length > 1 ? hash : own);
 }
-location.replace(shortTarget("../?lang=en", location.search || "?ref=en-typed", location.hash));</script>
+location.replace(shortTarget("/?lang=en", location.search || "?ref=en-typed", location.hash));</script>
 </head>
-<body><a href="../?lang=en">Play the game</a></body>
+<body><a href="/?lang=en">Play the game</a></body>
 </html>

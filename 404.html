@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-y5V8achbUV/5+wptH1Sy7yKcH1KdLAf4ACI3epu1AP8='">
+<meta name="color-scheme" content="only light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-gJOAL8GAlqRZFetARXeBgWmpwQlCqUgsrxKcGpJ7gvU='">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="3;url=/?ref=lost">
 <title>404 · 网线被拔了 · 糟了！我只是来恋综修网线的</title>
@@ -34,6 +35,17 @@
 	var rest = cut < 0 ? target : target.slice(0, cut);
 	var mark = rest.indexOf("?");
 	var q = search.length > 1 ? search : "";
+	var lang = /([?&])lang=([^&]*)/.exec(q);
+	if (lang) {
+		var v = "";
+		try {
+			v = decodeURIComponent(lang[2].replace(/\+/g, " "));
+		} catch (e) {
+			v = "";
+		}
+		v = v.trim().replace(/[^A-Za-z]+$/, "").replace(/_/g, "-");
+		if (!/^(?:zh|hans|hant|zh-(?:hans|hant)(?:-[a-z]+)?|zh-(?:cn|sg|my|tw|hk|mo)|en(?:-[a-z]+)?)$/i.test(v)) q = q.replace(lang[0], lang[1] === "?" ? "?" : "").replace("?&", "?").replace(/^\?$/, "");
+	}
 	(mark < 0 ? "" : rest.slice(mark + 1)).split("&").forEach(function(p) {
 		if (p && !new RegExp("[?&]" + p.split("=")[0] + "=").test(q)) q += (q ? "&" : "?") + p;
 	});

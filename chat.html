@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-8M659BE9MnG0FqAJUf0NVgKr3/K16yVvd0G0c7Ps5cs='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-j5fG02iIM0MDxXCIdovNtnyj2YTPYqhV0ShJYDWOB6E='">
 <title>心跳海岸线·嘉宾群（7） · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="恋综录制第一晚，嘉宾群里有人撤回了一条消息……45 秒群聊小剧场，换你来回复。来自《糟了！我只是来恋综修网线的》，序章和第一集免费，浏览器打开就能玩。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/chat.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/chat.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/chat-hant.html">
@@ -72,7 +73,7 @@
   .panel { flex: 0 1 auto; min-height: 0; }
   .panel p { margin: 0 0 8px; color: #555; font-size: 13px; text-align: center; }
   .pick { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 10px 12px; min-height: 46px; border: 1px solid #d0d0d0; border-radius: 10px; background: #fff; color: #191919; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
-  .key { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #f06595; color: #fff; font-size: 13px; font-weight: 700; text-align: center; line-height: 22px; }
+  .key { flex: 0 0 22px; height: 22px; border-radius: 50%; background: #c2255c; color: #fff; font-size: 13px; font-weight: 700; text-align: center; line-height: 22px; }
   .stamp { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px; background: rgba(20, 21, 31, .82); color: #fff; text-align: center; }
   .stamp > :first-child { margin-top: auto; }
   .stamp > :last-child { margin-bottom: auto; }
@@ -80,7 +81,7 @@
   .stamp .big { padding: 6px 18px; border: 3px solid #ff6b6b; border-radius: 10px; color: #ff6b6b; font-size: 26px; font-weight: 900; transform: rotate(-6deg); }
   .stamp p { margin: 0; color: #dee2e6; font-size: 14px; }
   .btn { display: block; width: 100%; max-width: 340px; margin: 4px auto; padding: 12px 14px; border: 0; border-radius: 999px; font: inherit; font-size: 16px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
-  .btn.go { background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; }
+  .btn.go { background: #c2255c; color: #fff; }
   .btn.soft { background: #e9ecef; color: #343a40; }
   footer { padding: 6px 12px 10px; background: #f7f7f7; color: #5c636a; font-size: 11px; text-align: center; }
   footer a { color: #5c636a; }
@@ -117,7 +118,7 @@
       <button class="btn soft" type="button" data-again>↩ 回到上一个选择</button>
       <a class="btn go" href="./?ref=chat&lang=zh-Hans">▶ 从头玩免费试玩版：序章和第一集免费</a>
     </div>
-    <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
+    <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
   </main>
 </div>
 <script>(function () {
@@ -154,7 +155,8 @@
     row.appendChild(col);
     return row;
   }
-  function show(e) { e.classList.add('new'); list.appendChild(e); list.scrollTop = list.scrollHeight; }
+  function pin() { list.scrollTop = list.scrollHeight; }
+  function show(e) { e.classList.add('new'); list.appendChild(e); pin(); }
   function later(ms, fn) { pending = { fn: fn, t: setTimeout(function () { pending = null; fn(); }, ms) }; }
   function hurry() { if (!pending) return; var p = pending; pending = null; clearTimeout(p.t); p.fn(); }
   function play(lines, done) {
@@ -175,9 +177,12 @@
       } else put();
     })();
   }
+  // #1016: a panel that opens takes its height from the list, so the list is pinned to its newest message again: the
+  // recalled message the replies answer, and each reply's payoff above the ending's buttons.
   function ask() {
     mark = list.children.length;
     picks.hidden = false;
+    pin();
     var first = picks.querySelector('button');
     if (first) first.focus({ preventScroll: true });
   }
@@ -186,7 +191,7 @@
     picks.hidden = true;
     play(r.lines, function () {
       if (r.kick) { stamp.hidden = false; stamp.querySelector('button').focus(); return; }
-      play(D.outro, function () { end.hidden = false; });
+      play(D.outro, function () { end.hidden = false; pin(); });
     });
   }
   function again() {
@@ -205,6 +210,13 @@
     picks.appendChild(b);
   });
   list.addEventListener('click', hurry);
+  // #1016: the list also changes height when the phone turns, the browser's toolbar folds or the panel resizes (#757);
+  // one that was at its bottom stays there, one scrolled back to re-read stays put.
+  if ('ResizeObserver' in window) {
+    var atEnd = true;
+    list.addEventListener('scroll', function () { atEnd = list.scrollHeight - list.scrollTop - list.clientHeight <= 2; });
+    new ResizeObserver(function () { if (atEnd) pin(); }).observe(list);
+  }
   document.querySelectorAll('[data-again]').forEach(function (b) { b.addEventListener('click', again); });
   play(D.intro, ask);
 })();</script>

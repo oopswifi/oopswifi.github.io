@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-OL3e3WhxaGwJ2eVWTIHz6QgXMDLked7yTAocJ29U+ok='">
 <title>攻略与结局指南 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="《糟了！我只是来恋综修网线的》攻略：心动值、节目热度和评级、限时抉择、剧情回溯、纸飞机怎么玩；HAPPY END、遗憾结局、番外和隐藏路线怎么来。剧透默认折叠。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/guide.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/guide.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/guide-hant.html">
@@ -44,7 +45,7 @@
   h1 small { display: block; font-size: 15px; font-weight: 400; color: #adb5bd; }
   h2 { margin: 30px 0 8px; font-size: 20px; color: #ffd43b; }
   h3 { margin: 18px 0 6px; font-size: 17px; }
-  .cta { display: block; margin: 18px 0; padding: 14px 16px; border-radius: 999px; background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; text-align: center; font-size: 18px; font-weight: 700; text-decoration: none; }
+  .cta { display: block; margin: 18px 0; padding: 14px 16px; border-radius: 999px; background: #c2255c; color: #fff; text-align: center; font-size: 18px; font-weight: 700; text-decoration: none; }
   ul { padding-left: 1.2em; }
   .mech li { margin: 6px 0; }
   details.spoiler { margin: 14px 0; padding: 4px 14px; border: 1px solid #495057; border-radius: 12px; background: #1b1d29; }
@@ -83,6 +84,7 @@
     <li><b>💬 弹幕和嘉宾群</b>：观众会在弹幕里起哄；晚上的嘉宾群聊里，你的每一条回复也是一次选择。</li>
     <li><b>🎮 小游戏</b>：完整版里有几个计时小游戏，指针进入绿色区域时按下。</li>
     <li><b>💾 存档</b>：随时存档、读档（F5 / F9 快速存读档），存档只保存在当前浏览器里。电脑上的「扫码用手机玩」可以把进度带到手机上。</li>
+    <li><b>🎙 角色配音</b>：AI 中文配音，默认开着：序章和第一集每个角色都有，完整版里女生的台词也有。不想听，在「设置」里关掉「角色配音」；改了名字的话，叫到你名字的台词不配音。</li>
     <li><b>🌐 简 / 繁和读屏模式</b>：标题画面或「设置」里可以切换繁体中文；视障玩家可以打开<a href="./about.html#a11y">读屏模式</a>。</li>
   </ul>
 
@@ -159,8 +161,34 @@
   </dl>
   <a class="cta" href="./?ref=guide&lang=zh-Hans">▶ 回到游戏继续探索：序章和第一集免费</a>
   <p>更多：<a href="./about.html">关于与购买</a> · <a href="./trailer.html">预告片</a> · <a href="./press.html">媒体与主播资料</a></p>
-  <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
+  <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
-
+<script>(function () {
+  if (location.search.length < 2) return;
+  function shortTarget(target, search, hash) {
+	var cut = target.indexOf("#");
+	var own = cut < 0 ? "" : target.slice(cut);
+	var rest = cut < 0 ? target : target.slice(0, cut);
+	var mark = rest.indexOf("?");
+	var q = search.length > 1 ? search : "";
+	var lang = /([?&])lang=([^&]*)/.exec(q);
+	if (lang) {
+		var v = "";
+		try {
+			v = decodeURIComponent(lang[2].replace(/\+/g, " "));
+		} catch (e) {
+			v = "";
+		}
+		v = v.trim().replace(/[^A-Za-z]+$/, "").replace(/_/g, "-");
+		if (!/^(?:zh|hans|hant|zh-(?:hans|hant)(?:-[a-z]+)?|zh-(?:cn|sg|my|tw|hk|mo)|en(?:-[a-z]+)?)$/i.test(v)) q = q.replace(lang[0], lang[1] === "?" ? "?" : "").replace("?&", "?").replace(/^\?$/, "");
+	}
+	(mark < 0 ? "" : rest.slice(mark + 1)).split("&").forEach(function(p) {
+		if (p && !new RegExp("[?&]" + p.split("=")[0] + "=").test(q)) q += (q ? "&" : "?") + p;
+	});
+	return (mark < 0 ? rest : rest.slice(0, mark)) + q + (hash.length > 1 ? hash : own);
+}
+  var links = document.querySelectorAll('a[href^="./?"], a[href="./"]');
+  for (var i = 0; i < links.length; i++) links[i].setAttribute('href', shortTarget(links[i].getAttribute('href'), location.search, ''));
+})();</script>
 </body>
 </html>

@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
 <title>「你，单身吗？」· 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="你只是来恋综片场修网线的，总导演盯着你看了五秒：「你，单身吗？」三个回答，三种走向。来自《糟了！我只是来恋综修网线的》，序章和第一集免费，浏览器打开就能玩。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/choice.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/choice.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/choice-hant.html">
@@ -49,14 +50,22 @@
   details { margin: 10px 0; border-radius: 12px; background: #1f2130; }
   summary { cursor: pointer; padding: 14px 16px; font-size: 18px; list-style: none; min-height: 48px; }
   summary::-webkit-details-marker { display: none; }
-  .key { display: inline-block; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: #f06595; color: #fff; text-align: center; font-weight: 700; line-height: 26px; font-size: 15px; }
+  .key { display: inline-block; width: 26px; height: 26px; margin-right: 10px; border-radius: 50%; background: #c2255c; color: #fff; text-align: center; font-weight: 700; line-height: 26px; font-size: 15px; }
   details[open] summary { color: #ffd43b; }
   .reply { padding: 0 16px 14px 52px; line-height: 1.7; }
   .reply p { margin: 4px 0; }
   .note { color: #adb5bd; font-size: 14px; }
-  .cta { display: block; margin: 24px 0 8px; padding: 16px; border-radius: 999px; background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; text-align: center; font-size: 19px; font-weight: 700; text-decoration: none; }
+  .cta { display: block; margin: 24px 0 8px; padding: 16px; border-radius: 999px; background: #c2255c; color: #fff; text-align: center; font-size: 19px; font-weight: 700; text-decoration: none; }
   footer { color: #868e96; font-size: 13px; text-align: center; }
   footer a { color: #adb5bd; }
+  /* #999: held sideways, a phone shows the question and its first answers beside the photo, not a photo filling the screen. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; align-items: start; }
+    main > * { grid-column: 1 / -1; }
+    .photo { grid-column: 1; grid-row: span 5; }
+    .line, .hint, details { grid-column: 2; }
+    .line { margin-top: 0; }
+  }
 </style>
 </head>
 <body>
@@ -79,7 +88,7 @@
       <div class="reply"><p>顾念：路由器明天再修。先回答我的问题。</p><p>我：……单身。</p><p>顾念：很好。从现在开始，你就是《心跳海岸线》唯一的男嘉宾。</p><p class="note">技术外包的尊严，坚持了三秒。</p></div>
     </details>
   <a class="cta" href="https://oopswifi.github.io/?ref=share-choice&amp;lang=zh-Hans">▶ 从头开始玩：序章和第一集免费，不用下载</a>
-  <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
+  <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
 </body>
 </html>

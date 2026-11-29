@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'">
 <title>光猫指示灯速查：LOS 红灯、PON 闪烁是什么意思，宽带报修电话 · 修网线百科</title>
     <meta name="description" content="光猫上的 POWER、PON、LOS、LAN 灯怎么看：PON 常亮、LOS 不亮是正常；LOS 亮红灯是光信号出了问题，先查黄色光纤；报修打电信 10000、移动 10086、联通 10010、广电 10099。每一条都附来源。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/wiki/guangmao.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/wiki/guangmao.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/wiki/guangmao-hant.html">
@@ -31,7 +32,7 @@
     <meta name="twitter:title" content="光猫指示灯速查：LOS 红灯、PON 闪烁是什么意思，宽带报修电话 · 修网线百科">
     <meta name="twitter:description" content="光猫上的 POWER、PON、LOS、LAN 灯怎么看：PON 常亮、LOS 不亮是正常；LOS 亮红灯是光信号出了问题，先查黄色光纤；报修打电信 10000、移动 10086、联通 10010、广电 10099。每一条都附来源。">
     <meta name="twitter:image" content="https://oopswifi.github.io/og-cover.jpg">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"光猫 LOS 灯亮红灯是什么意思？","acceptedAnswer":{"@type":"Answer","text":"LOS 是光信号灯，不亮才正常。亮红灯或者红灯慢闪，说明光猫收不到正常的光信号：先把黄色细光纤两头插紧、弯折的地方捋顺，再断电重启光猫；还是红灯，就打运营商的客服热线报修。"}},{"@type":"Question","name":"PON 灯一直闪是怎么回事？","acceptedAnswer":{"@type":"Answer","text":"PON 灯快闪，表示光猫正在和运营商的设备建立连接，连上以后变成常亮。一直闪不停，先查光纤有没有弯折，再重启光猫，还不行就报修。"}},{"@type":"Question","name":"光猫的灯都正常，为什么还是上不了网？","acceptedAnswer":{"@type":"Answer","text":"POWER、PON 常亮，LOS 不亮，说明光猫和运营商之间是通的。接着查网线是不是插在光猫的 LAN1 口；用了路由器的话，先用电脑直连光猫的 LAN1 口试试；还不行，把光猫断电 5 分钟再通电。"}},{"@type":"Question","name":"宽带报修打什么电话？","acceptedAnswer":{"@type":"Answer","text":"打宽带运营商的客服热线。在中国大陆：中国电信 10000，中国移动 10086，中国联通 10010，中国广电 10099；在其他地区，看账单上或光猫上写的客服电话。"}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"光猫 LOS 灯亮红灯是什么意思？","acceptedAnswer":{"@type":"Answer","text":"LOS 是光信号灯，不亮才正常。亮红灯或者红灯慢闪，说明光猫收不到正常的光信号：先把黄色细光纤两头插紧、弯折的地方捋顺，再断电重启光猫；还是红灯，就打运营商的客服热线报修。"}},{"@type":"Question","name":"PON 灯一直闪是怎么回事？","acceptedAnswer":{"@type":"Answer","text":"PON 灯快闪，表示光猫正在和运营商的设备建立连接，连上以后变成常亮。一直闪不停，先查光纤有没有弯折，再重启光猫，还不行就报修。"}},{"@type":"Question","name":"光猫的灯都正常，为什么还是上不了网？","acceptedAnswer":{"@type":"Answer","text":"POWER、PON 常亮，LOS 不亮，说明光猫和运营商之间是通的。接着查网线是不是插在光猫的 LAN1 口；用了路由器的话，先用电脑直连光猫的 LAN1 口试试，光猫正面没有二维码图标的，电脑要先点「宽带连接」，输入宽带账号和密码拨号，不拨号上不了网不代表线路坏了；还不行，把光猫断电 5 分钟再通电。"}},{"@type":"Question","name":"宽带报修打什么电话？","acceptedAnswer":{"@type":"Answer","text":"打宽带运营商的客服热线。在中国大陆：中国电信 10000，中国移动 10086，中国联通 10010，中国广电 10099；在其他地区，看账单上或光猫上写的客服电话。"}}]}</script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #14151f; color: #e9ecef; font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.75; }
@@ -67,7 +68,10 @@
   @keyframes led { to { opacity: .15; } }
   @media (prefers-reduced-motion: reduce) { .led { animation: none !important; } }
   .screens { margin: 12px 0; }
-  .screens svg { display: block; width: 100%; max-width: 560px; height: auto; }
+  .screens .panels { display: flex; flex-wrap: wrap; align-items: center; }
+  .screens .step { display: flex; align-items: center; min-width: 0; }
+  .screens svg { display: block; max-width: 100%; height: auto; }
+  .screens svg.arrow { flex: none; }
   .screens .screen { fill: #1b1d29; stroke: #495057; stroke-width: 2; }
   .screens text { fill: #dee2e6; font-size: 14px; }
   .screens .title { fill: #ffd43b; font-weight: 700; }
@@ -79,8 +83,9 @@
   .sources { padding-left: 1.6em; font-size: 14px; color: #adb5bd; overflow-wrap: anywhere; }
   .sources li { margin: 4px 0; }
   .checked { font-size: 13px; color: #868e96; }
-  .play { margin: 28px 0 10px; padding: 14px 16px; border-radius: 14px; background: #1b1d29; text-align: center; font-size: 17px; }
-  .play a { color: #ffa8c5; font-weight: 700; }
+  .play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: #1b1d29; color: #ced4da; font-size: 15px; line-height: 1.6; }
+  .play span { flex: 1 1 18em; }
+  .play a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #c2255c; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; white-space: nowrap; }
   .more { font-size: 14px; color: #adb5bd; text-align: center; }
   .more a { margin: 0 6px; }
   footer { margin-top: 30px; color: #868e96; font-size: 13px; text-align: center; }
@@ -92,6 +97,7 @@
   <nav class="langs" aria-label="简体 / 繁體"><a href="./guangmao.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体</a><a href="./guangmao-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體</a></nav>
   <p class="series">修网线百科</p>
   <h1>光猫指示灯速查<small>LOS 亮红灯、PON 一直闪是什么意思，宽带报修打哪个电话</small></h1>
+  <p class="play"><span>修网线百科来自网页游戏《糟了！我只是来恋综修网线的》：游戏里，陆川也是从一盏红灯开始的。序章和第一集免费，浏览器打开就能玩，不用下载。</span><a href="../?ref=wiki-guangmao&lang=zh-Hans">▶ 免费试玩</a></p>
   <p class="lead">光猫就是连着一根黄色细光纤的那个盒子<sup class="cite"><a href="#src-cmcc">[1]</a></sup>。网断了，先别急着折腾路由器：看一眼光猫上的灯，多半就知道问题出在哪一段。</p>
 
   <h2 id="normal">正常的样子</h2>
@@ -120,7 +126,7 @@
   <ol class="steps">
     <li><b>看光纤。</b>黄色细光纤两头插紧，弯折的地方捋顺；别把眼睛对着光口看<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-onu">[3]</a></sup>。</li>
     <li><b>重启光猫。</b>先断电，再通电<sup class="cite"><a href="#src-onu">[3]</a></sup>；中国移动的排障页建议断电 5 分钟再通电<sup class="cite"><a href="#src-cmcc">[1]</a></sup>。</li>
-    <li><b>绕过路由器。</b>用网线把电脑直接插到光猫的 LAN1 口，试试能不能上网<sup class="cite"><a href="#src-cmcc">[1]</a></sup>。</li>
+    <li><b>绕过路由器。</b>用网线把电脑直接插到光猫的 LAN1 口，试试能不能上网<sup class="cite"><a href="#src-cmcc">[1]</a></sup>。先看要不要拨号：中国移动的排障页说，光猫正面有二维码图标的，电脑不用拨号，直接打开浏览器；没有的，要在电脑上点「宽带连接」，输入宽带账号和密码才能上网<sup class="cite"><a href="#src-cmcc">[1]</a></sup>。用了路由器以后，电脑就不用再点「宽带连接」拨号了<sup class="cite"><a href="#src-fast">[4]</a></sup>，所以直连时不拨号上不了网，不代表线路坏了；宽带账号和密码不清楚，问运营商<sup class="cite"><a href="#src-fast">[4]</a></sup>。</li>
   </ol>
   <p>三步都试过，灯还是不对，就打宽带运营商的客服热线报修<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-onu">[3]</a></sup>。打之前记下：哪盏灯、什么颜色、常亮还是闪。</p>
 
@@ -128,10 +134,10 @@
   <div class="table"><table>
     <thead><tr><th scope="col">宽带是哪家的</th><th scope="col">客服热线</th></tr></thead>
     <tbody>
-      <tr><td>中国电信</td><td>10000<sup class="cite"><a href="#src-nrta">[4]</a><a href="#src-miit">[5]</a></sup></td></tr>
-      <tr><td>中国移动</td><td>10086<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-nrta">[4]</a><a href="#src-miit">[5]</a></sup></td></tr>
-      <tr><td>中国联通</td><td>10010<sup class="cite"><a href="#src-nrta">[4]</a><a href="#src-miit">[5]</a></sup></td></tr>
-      <tr><td>中国广电</td><td>10099<sup class="cite"><a href="#src-nrta">[4]</a></sup></td></tr>
+      <tr><td>中国电信</td><td>10000<sup class="cite"><a href="#src-nrta">[5]</a><a href="#src-miit">[6]</a></sup></td></tr>
+      <tr><td>中国移动</td><td>10086<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-nrta">[5]</a><a href="#src-miit">[6]</a></sup></td></tr>
+      <tr><td>中国联通</td><td>10010<sup class="cite"><a href="#src-nrta">[5]</a><a href="#src-miit">[6]</a></sup></td></tr>
+      <tr><td>中国广电</td><td>10099<sup class="cite"><a href="#src-nrta">[5]</a></sup></td></tr>
     </tbody>
   </table></div>
   <p>这四个是中国大陆运营商的热线；在其他地区，打账单上或光猫上写的客服电话。</p>
@@ -140,8 +146,8 @@
   <dl class="faq">
     <dt>光猫 LOS 灯亮红灯是什么意思？</dt><dd>LOS 是光信号灯，不亮才正常。亮红灯或者红灯慢闪，说明光猫收不到正常的光信号：先把黄色细光纤两头插紧、弯折的地方捋顺，再断电重启光猫；还是红灯，就打运营商的客服热线报修。<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-onu">[3]</a></sup></dd>
     <dt>PON 灯一直闪是怎么回事？</dt><dd>PON 灯快闪，表示光猫正在和运营商的设备建立连接，连上以后变成常亮。一直闪不停，先查光纤有没有弯折，再重启光猫，还不行就报修。<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-onu">[3]</a></sup></dd>
-    <dt>光猫的灯都正常，为什么还是上不了网？</dt><dd>POWER、PON 常亮，LOS 不亮，说明光猫和运营商之间是通的。接着查网线是不是插在光猫的 LAN1 口；用了路由器的话，先用电脑直连光猫的 LAN1 口试试；还不行，把光猫断电 5 分钟再通电。<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-ont">[2]</a></sup></dd>
-    <dt>宽带报修打什么电话？</dt><dd>打宽带运营商的客服热线。在中国大陆：中国电信 10000，中国移动 10086，中国联通 10010，中国广电 10099；在其他地区，看账单上或光猫上写的客服电话。<sup class="cite"><a href="#src-nrta">[4]</a><a href="#src-miit">[5]</a></sup></dd>
+    <dt>光猫的灯都正常，为什么还是上不了网？</dt><dd>POWER、PON 常亮，LOS 不亮，说明光猫和运营商之间是通的。接着查网线是不是插在光猫的 LAN1 口；用了路由器的话，先用电脑直连光猫的 LAN1 口试试，光猫正面没有二维码图标的，电脑要先点「宽带连接」，输入宽带账号和密码拨号，不拨号上不了网不代表线路坏了；还不行，把光猫断电 5 分钟再通电。<sup class="cite"><a href="#src-cmcc">[1]</a><a href="#src-ont">[2]</a></sup></dd>
+    <dt>宽带报修打什么电话？</dt><dd>打宽带运营商的客服热线。在中国大陆：中国电信 10000，中国移动 10086，中国联通 10010，中国广电 10099；在其他地区，看账单上或光猫上写的客服电话。<sup class="cite"><a href="#src-nrta">[5]</a><a href="#src-miit">[6]</a></sup></dd>
   </dl>
 
   <h2 id="sources">资料来源</h2>
@@ -149,14 +155,14 @@
     <li id="src-cmcc"><a href="https://wx.10086.cn/xinjiang/activity_fault/template/cn/broadband_text/2.html">中国移动（新疆）宽带自助排障：无错误代码的处理方式</a></li>
     <li id="src-ont"><a href="https://support.huawei.com/enterprise/en/doc/EDOC1100216576/5626a622/indicator-description">Huawei EchoLife EG8145V5 Quick Start: Indicator Description（华为家用光猫说明书，英文）</a></li>
     <li id="src-onu"><a href="https://support.huawei.com/enterprise/zh/doc/EDOC1100551869/31cf7c22">华为 P602P&amp;P802P 系列快速入门：指示灯说明</a></li>
+    <li id="src-fast"><a href="https://service.fastcom.com.cn/article-693.html">迅捷网络：[家用路由器] 如何使用电脑设置？</a></li>
     <li id="src-nrta"><a href="https://www.nrta.gov.cn/art/2024/5/6/art_113_67376.html">国家广播电视总局：公布治理电视「套娃」收费和操作复杂工作投诉渠道（2024-05-06，列出广电、电信、联通、移动的客服热线）</a></li>
     <li id="src-miit"><a href="https://wap.miit.gov.cn/gzcy/cydh/art/2020/art_b8bb7aa47c684e97b188c31fb2dbe6de.html">工业和信息化部：常用电话 · 电信用户申诉</a></li>
   </ol>
   <p class="checked">以上资料均在 2026 年 11 月 27 日查阅。设备型号和固件不同，界面和叫法会有出入，以机身标签和说明书为准。</p>
 
-  <p class="play">游戏里，陆川也是从一盏红灯开始的 → <a href="../?ref=wiki-guangmao&lang=zh-Hans">免费玩序章</a></p>
   <nav class="more" aria-label="修网线百科">修网线百科：<a href="./router-login.html">路由器后台地址大全</a> · <a href="./wifi-password.html">查看已连接 Wi-Fi 的密码</a></nav>
-  <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="../about.html">关于</a></footer>
+  <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="../about.html">关于</a></footer>
 </main>
 
 </body>

@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-h/gLOI5+AGGDSl0gvlIT9SL7woKZdxN9TzWgQT17UJM='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-F5K3WpDji/4VpKSScRhVX/Sh5QpysJJrguz5OX3ED30='">
 <title>周五 17:59 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="离下班还有一分钟，HR 说要对你的岗位进行「优化」。30 秒的打工人小剧场，附一份打工人黑话翻译。来自《糟了！我只是来恋综修网线的》的序章，免费试玩，浏览器打开就能玩。" itemprop="description">
+    <meta name="color-scheme" content="only light">
     <link rel="canonical" href="https://oopswifi.github.io/hr.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://oopswifi.github.io/hr.html">
     <link rel="alternate" hreflang="zh-Hant" href="https://oopswifi.github.io/hr-hant.html">
@@ -47,7 +48,7 @@
   .clock { position: absolute; top: 10px; right: 12px; padding: 2px 10px; border-radius: 6px; background: rgba(0, 0, 0, .55); color: #ff6b6b; font: 700 18px Menlo, monospace; }
   .box { position: relative; min-height: 150px; margin-top: -2px; padding: 14px 16px 34px; background: #212529; color: #f8f9fa; cursor: pointer; }
   .box[hidden] { display: none; }
-  #who { display: inline-block; margin-bottom: 4px; padding: 0 10px; border-radius: 6px; background: #f06595; color: #fff; font-size: 14px; }
+  #who { display: inline-block; margin-bottom: 4px; padding: 0 10px; border-radius: 6px; background: #c2255c; color: #fff; font-size: 14px; }
   #say { margin: 0; font-size: 18px; }
   #say.thought { color: #ced4da; }
   .gloss { margin: 10px 0 0; padding: 6px 10px; border-radius: 8px; background: #fff3bf; color: #5c3b00; font-size: 15px; }
@@ -60,7 +61,7 @@
   .stamp b { display: inline-block; padding: 4px 14px; border: 3px solid #e03131; border-radius: 8px; color: #e03131; font-size: 22px; transform: rotate(-4deg); }
   .stamp p { margin: 8px 0 0; color: #495057; font-size: 15px; }
   .btn { display: block; width: 100%; margin: 10px 0 0; padding: 14px; border: 0; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
-  .go { background: linear-gradient(90deg, #f06595, #ff922b); color: #fff; }
+  .go { background: #c2255c; color: #fff; }
   .soft { background: #e9ecef; color: #343a40; }
   h2 { margin: 30px 0 6px; font-size: 20px; }
   dl { margin: 0; }
@@ -68,6 +69,18 @@
   dd { margin: 0; color: #495057; }
   footer { margin-top: 28px; color: #5c636a; font-size: 13px; text-align: center; }
   footer a { color: #495057; }
+  /* #1017: on a short screen (a phone held sideways) the photo and the scene's box sit side by side, so both are in the
+     first screen, and the four answers take two rows. */
+  @media (max-height: 480px) and (min-width: 560px) {
+    main { max-width: 900px; padding-top: max(8px, env(safe-area-inset-top)); }
+    .langs { margin-bottom: 2px; }
+    h1 { margin: 0 0 2px; font-size: 22px; }
+    .lead { margin-bottom: 8px; }
+    .scene { float: left; width: 40%; margin-right: 10px; }
+    .box { overflow: hidden; margin-top: 0; min-height: calc((min(100vw, 900px) - 32px) * .225); border-radius: 14px; }
+    .panel, h2 { clear: both; }
+    #picks:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -91,6 +104,7 @@
     <b>翻车结局：掀桌男孩</b>
     <p>视频在公司群里转发了三千次，但没有一个 offer。</p>
     <button class="btn soft" type="button" data-again>↩ 回到上一个选择</button>
+    <a class="btn go" href="./?ref=hr&lang=zh-Hans">▶ 从头玩：序章和第一集免费</a>
   </div>
   <div id="end" class="panel" hidden>
     <a class="btn go" href="./?ref=hr&lang=zh-Hans">▶ 从头玩，跟他去海边别墅：序章和第一集免费</a>
@@ -110,12 +124,13 @@
   </dl>
   <a class="btn go" href="./?ref=hr&lang=zh-Hans">▶ 被「优化」以后，他去恋综片场修网线了：免费试玩</a>
   <p class="lead">这一段是网页游戏《糟了！我只是来恋综修网线的》的开场。序章和第一集免费，浏览器打开就能玩，不用下载。</p>
-  <footer>糟了！我只是来恋综修网线的 · 画面由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
+  <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
 <script>(function () {
   var D = {"opening":[{"who":"","text":"（周五，下午五点五十九分。距离下班还有一分钟。）"},{"who":"","text":"（我叫陆川，二十七岁，程序员。人生信条是：代码能跑，就别碰它。）"},{"who":"HR","text":"陆川，来一下小会议室。"},{"who":"","text":"（……小会议室。那个只用来开除人的小会议室。）"},{"who":"HR","text":"公司这边呢，经过慎重考虑，决定对你的岗位进行\"优化\"。","gloss":["优化","裁员"]},{"who":"HR","text":"你别多想。这是一个\"毕业\"的好机会。","gloss":["毕业","被裁员"]},{"who":"","text":"（我在这家公司写了五年的 bug——不对，代码。）"},{"who":"HR","text":"有什么想说的吗？"}],"answers":[{"label":"好的，我理解。","bad":false,"lines":[{"who":"我","text":"好的，我理解。"},{"who":"HR","text":"……你这么平静，反而让我有点害怕。"}]},{"label":"能不能再给我一次机会？","bad":false,"lines":[{"who":"我","text":"能不能再给我一次机会？我可以 996，不，007！"},{"who":"HR","text":"公司已经有很多 007 了，不缺你一个。"}]},{"label":"（掀桌）","bad":true,"lines":[{"who":"","text":"（我深吸一口气，掀翻了会议桌。）"},{"who":"","text":"（桌上的绿萝、文件、HR 的保温杯，一起飞上了天。）"},{"who":"","text":"（三秒钟后，两个保安出现在了门口。）"},{"who":"保安","text":"先生，这边请。"}]},{"label":"（沉默）","bad":false,"lines":[{"who":"我","text":"…………"},{"who":"HR","text":"沉默就是同意。好，签字吧。"}]}],"call":[{"who":"","text":"（十分钟后，我抱着一个纸箱，站在写字楼门口。）"},{"who":"","text":"（手机响了。是大学室友，老周。）"},{"who":"老周（电话）","text":"喂，兄弟！听说你被裁了？"},{"who":"我","text":"……消息传得比我的代码部署还快。"},{"who":"老周（电话）","text":"别难过！我这有个急活儿：日结三千，包吃包住，海边别墅！"}]};
   var $ = function (id) { return document.getElementById(id); };
   var box = $('box');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pending = null;
   function show(l) {
     $('who').textContent = l.who;
@@ -137,13 +152,23 @@
     })();
   }
   function hurry() { if (pending) pending(); }
-  function ask() { $('picks').hidden = false; }
+  // #1017: what opens below the scene (the answers, the stamp, 老周's offer) is brought into view while the visitor
+  // watches the scene, and its first control takes the focus, so keyboard and screen-reader users learn it opened.
+  function open(id) {
+    var panel = $(id);
+    panel.hidden = false;
+    var r = box.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) panel.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+    var first = panel.querySelector('button, a[href]');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function ask() { open('picks'); }
   function answer(k) {
     var a = D.answers[k];
     $('picks').hidden = true;
     play(a.lines, function () {
-      if (a.bad) { $('stamp').hidden = false; return; }
-      play(D.call, function () { $('end').hidden = false; });
+      if (a.bad) { open('stamp'); return; }
+      play(D.call, function () { open('end'); });
     });
   }
   function again() {
@@ -163,7 +188,16 @@
   box.addEventListener('click', hurry);
   Array.prototype.forEach.call(document.querySelectorAll('[data-again]'), function (b) { b.addEventListener('click', again); });
   box.hidden = false;
-  play(D.opening, ask);
+  // #1017: the scene starts once its box is at least half on screen, never below the fold where nobody sees it.
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      var e = entries[entries.length - 1];
+      if (!e.isIntersecting || e.intersectionRatio < 0.49) return;
+      seen.disconnect();
+      play(D.opening, ask);
+    }, { threshold: 0.5 });
+    seen.observe(box);
+  } else play(D.opening, ask);
 })();</script>
 </body>
 </html>
