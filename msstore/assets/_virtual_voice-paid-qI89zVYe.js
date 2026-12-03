@@ -1,0 +1,1 @@
+var e=[],t={};export{e as default,t as names};

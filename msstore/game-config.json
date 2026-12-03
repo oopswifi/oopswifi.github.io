@@ -1,0 +1,14 @@
+{
+  "analytics": {
+    "websiteId": "0be078b4-5724-40d2-b13c-160a5840fa8a",
+    "domains": [
+      "oopswifi.github.io"
+    ]
+  },
+  "english": "full",
+  "whatsNew": {
+    "version": "0.23.0",
+    "zh": "自己起的名字也有配音，弹幕不再挡脸，音量重新调过",
+    "en": "Voices play with a name of your own, comments fade over faces, and a new mix"
+  }
+}
