@@ -22,6 +22,7 @@
     "PAYHIP*",
     "PAYPAL *"
   ],
+  "statementLookup": "https://payhip.com/icodewoods",
   "contactEmail": "icodewoods@gmail.com",
   "contactUrl": "https://github.com/oopswifi/oopswifi.github.io/issues",
   "discussionsUrl": "https://github.com/oopswifi/oopswifi.github.io/discussions",
