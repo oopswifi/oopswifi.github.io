@@ -2,7 +2,7 @@
 
 > 《糟了！我只是来恋综修网线的》（Oops! I'm Just Here to Fix the Wi-Fi）是独立开发者 iCodeWoods 制作的网页互动恋爱喜剧（视觉小说），在手机或电脑的浏览器里直接玩，不用下载，也不用注册。被裁员的程序员去恋综片场修网线，结果被总导演抓去当了男嘉宾：5 位女嘉宾和一条隐藏路线，限时抉择，28 个结局。序章和第一集免费试玩；完整版激活码：约 ¥7（US$1），一次性购买（Payhip）。画面由 AI 生成，角色配音（中文，可在「设置」里关掉）也由 AI 生成：序章和第一集每个角色都有，完整版里是女生的台词；剧情和代码由开发者借助 AI 助手写成；所有角色均为成年人，本作含暧昧和亲密情节（泳装、吻戏），无裸露。网址：https://oopswifi.github.io/
 
-Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) is an interactive romantic comedy (visual novel) by the independent developer iCodeWoods, in English, Simplified Chinese and Traditional Chinese, played in a phone or desktop web browser with no download or account. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male contestant: 5 women and a hidden route, timed choices, 28 endings. The prologue and episode 1 are free; the full game is a one-time US$1 activation code (Payhip). The images are AI-generated, and so is the Chinese voice acting (on by default, every character in the prologue and episode 1, the women's lines in the full game); the story and code were written by the developer with an AI assistant. All characters are fictional adults. Contains romance scenes (swimwear, kissing); no nudity or sexual content. Website: https://oopswifi.github.io/
+Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) is an interactive romantic comedy (visual novel) by the independent developer iCodeWoods, in English, Simplified Chinese and Traditional Chinese, played in a phone or desktop web browser with no download or account. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male contestant: 5 women and a hidden route, timed choices, 28 endings. The prologue and episode 1 are free; the full game is a one-time US$1 activation code (Payhip). The images are AI-generated, and so is the Chinese voice acting (on by default, every character in the prologue and episode 1, the women's lines in the full game); the story and code were written by the developer with an AI assistant. All characters are fictional adults. Contains romance scenes (swimwear, kissing); no nudity or sexual content. Website: https://oopswifi.github.io/en/
 
 ## 基本信息 Facts
 
@@ -14,9 +14,12 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 - 价格 Price: 序章和第一集免费；完整版激活码：约 ¥7（US$1），一次性购买 / free demo; full game US$1, one-time
 - 内容 Content: 5 位女嘉宾和一条隐藏路线，28 个结局；五天的节目里，和心动的她最多三次一对一约会：第二天、第四天，最后一天她和她的对手会约你同一个下午。本作含暧昧和亲密情节（泳装、吻戏），无裸露 / Five days on the show and up to three one-on-one dates with the woman you fall for: day 2, day 4, and on the last day she and her rival ask you out for the same afternoon. Contains romance scenes (swimwear, kissing); no nudity or sexual content.
 - AI: 画面由 AI 图像模型生成并经过修图；剧情和代码由开发者借助 AI 助手（GitHub Copilot）写成并审改；音乐和音效由游戏用程序实时合成；角色配音由 AI 语音模型（Qwen3-TTS）生成（序章和第一集每个角色都有，完整版里是女生的台词，可在「设置」里关掉），每个角色的声音按文字描述设计，没有使用任何真人的录音。
-- 网址 Website: https://oopswifi.github.io/
+- 网址 Website: https://oopswifi.github.io/ (English: https://oopswifi.github.io/en/)
 - 购买 Store: https://payhip.com/b/XiZc4（Payhip）
 - itch.io: https://stardustdemo.itch.io/oops-fix-the-wifi
+- Game Jolt: https://gamejolt.com/games/oops-fix-the-wifi/1125093
+- Newgrounds: https://www.newgrounds.com/portal/view/1065689
+- IFDB / IndieDB: https://ifdb.org/viewgame?id=iqd74jxyia7nm5zv · https://www.indiedb.com/games/oops-im-just-here-to-fix-the-wi-fi
 - 联系 Contact: icodewoods@gmail.com
 
 ## 页面 Pages
@@ -61,7 +64,7 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 
 ### 多少钱？免费吗？
 
-序章和第一集免费。完整版是一次性购买的激活码，约 ¥7（US$1），在 Payhip 购买，没有订阅，也没有其他内购；试玩进度会自动继承。
+序章和第一集免费。完整版是一次性购买的激活码，约 ¥7（US$1），在 Payhip 购买，没有订阅，也没有其他内购；试玩进度会自动继承。支持方式：按美元结算 US$1。中国大陆可以用支付宝，也支持 PayPal、Apple Pay、Google Pay 和 Visa、Mastercard 等境外银行卡；微信支付是否可用，以结账页显示为准。付款后，激活码会显示在付款完成页，同时发到你的邮箱。
 
 ### 手机上怎么用微信支付？
 
@@ -95,15 +98,15 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 
 ### What is Oops! I'm Just Here to Fix the Wi-Fi?
 
-Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) is an interactive romantic comedy (visual novel) by the independent developer iCodeWoods, in English, Simplified Chinese and Traditional Chinese, played in a phone or desktop web browser with no download or account. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male contestant: 5 women and a hidden route, timed choices, 28 endings. The prologue and episode 1 are free; the full game is a one-time US$1 activation code (Payhip). The images are AI-generated, and so is the Chinese voice acting (on by default, every character in the prologue and episode 1, the women's lines in the full game); the story and code were written by the developer with an AI assistant. All characters are fictional adults. Contains romance scenes (swimwear, kissing); no nudity or sexual content. Website: https://oopswifi.github.io/
+Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) is an interactive romantic comedy (visual novel) by the independent developer iCodeWoods, in English, Simplified Chinese and Traditional Chinese, played in a phone or desktop web browser with no download or account. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male contestant: 5 women and a hidden route, timed choices, 28 endings. The prologue and episode 1 are free; the full game is a one-time US$1 activation code (Payhip). The images are AI-generated, and so is the Chinese voice acting (on by default, every character in the prologue and episode 1, the women's lines in the full game); the story and code were written by the developer with an AI assistant. All characters are fictional adults. Contains romance scenes (swimwear, kissing); no nudity or sexual content. Website: https://oopswifi.github.io/en/
 
 ### Where can I play it? Do I need to download anything?
 
-Open https://oopswifi.github.io/ in the browser of a phone (upright or sideways) or a computer: no download and no account (needs iOS 15 / Safari 15, Chrome or Edge 89, Firefox 126, or newer). Saves stay in your browser.
+Open https://oopswifi.github.io/en/ in the browser of a phone (upright or sideways) or a computer: no download and no account (needs iOS 15 / Safari 15, Chrome or Edge 89, Firefox 126, or newer). Saves stay in your browser.
 
 ### How much is it? Is it free?
 
-The prologue and episode 1 are free. The full game is a one-time activation code, US$1, bought from Payhip: no subscription and no other in-game purchases, and your demo progress carries over.
+The prologue and episode 1 are free. The full game is a one-time activation code, US$1, bought from Payhip: no subscription and no other in-game purchases, and your demo progress carries over. Payment methods: Charged in US dollars: US$1. Pay with PayPal, Apple Pay, Google Pay or a Visa, Mastercard or other card (Alipay in mainland China; WeChat Pay only if the checkout page offers it). After payment, your activation code appears on the confirmation page and is emailed to you.
 
 ### How long does it take to play?
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-OL3e3WhxaGwJ2eVWTIHz6QgXMDLked7yTAocJ29U+ok='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-xEVTJoa8onuzuukazSe0u/o06rc7VHhOSw4oZGTgTB8='">
 <title>攻略與結局指南 · 糟了！我只是來戀綜修網線的</title>
     <meta name="description" content="《糟了！我只是來戀綜修網線的》攻略。網頁互動戀愛喜劇，序章和第一集免費，瀏覽器打開就能玩。心動值、節目熱度和評級、限時抉擇、劇情回溯、紙飛機怎麼玩；HAPPY END、遺憾結局、番外和隱藏路線怎麼來。劇透預設摺疊。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -166,7 +166,6 @@
   <footer>糟了！我只是來戀綜修網線的 · 畫面和配音由 AI 生成 · 本作所有角色均為成年人，劇情純屬虛構 · <a href="./about.html#zh-hant">關於</a></footer>
 </main>
 <script>(function () {
-  if (location.search.length < 2) return;
   function shortTarget(target, search, hash) {
 	var cut = target.indexOf("#");
 	var own = cut < 0 ? "" : target.slice(cut);
@@ -189,8 +188,26 @@
 	});
 	return (mark < 0 ? rest : rest.slice(0, mark)) + q + (hash.length > 1 ? hash : own);
 }
-  var links = document.querySelectorAll('a[href^="./?"], a[href="./"]');
-  for (var i = 0; i < links.length; i++) links[i].setAttribute('href', shortTarget(links[i].getAttribute('href'), location.search, ''));
+  var q = location.search.length > 1 ? location.search : '';
+  var h = location.hash || '';
+  if (q) {
+    var links = document.querySelectorAll('a[href^="./?"], a[href="./"]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', shortTarget(links[i].getAttribute('href'), q, ''));
+  }
+  // #1456: preserve ?ref= and current section #anchor across language-switcher links on about/guide pages.
+  if (q || h) {
+    var langLinks = document.querySelectorAll('nav.langs a[href], .langs a[href]');
+    for (var j = 0; j < langLinks.length; j++) {
+      var href = langLinks[j].getAttribute('href') || '';
+      if (!href || href === '#' || /^https?:/.test(href) || langLinks[j].getAttribute('aria-current') === 'page') continue;
+      if (href.indexOf('#') === 0) {
+        if (q) langLinks[j].setAttribute('href', q + href);
+        continue;
+      }
+      var keepHash = href.indexOf('#') >= 0 ? '' : (h && h !== '#zh-hant' ? h : '');
+      langLinks[j].setAttribute('href', shortTarget(href, q, keepHash));
+    }
+  }
 })();</script>
 </body>
 </html>

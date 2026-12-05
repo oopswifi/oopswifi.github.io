@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="only light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-Z+bHkKzeKmlbRkCb2eWruvf3NRxEPDnshSbd3ud1IpM='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-i1DR8qGMtFkmfxJe7sH/KwlnNerTf/y/VqTIMlTzJq8='">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="3;url=/?ref=lost">
 <title>404 · 网线被拔了 · 糟了！我只是来恋综修网线的</title>
@@ -57,11 +57,13 @@ function lostTarget(base, pages, pathname, search, hash, shorts) {
 		p = decodeURIComponent(p);
 	} catch (e) {}
 	if (p.indexOf(base) === 0) p = p.slice(base.length);
-	var q = search.length > 1 ? search : "";
+	var q = search.length > 1 ? search.replace(/&amp;/gi, "&") : "";
 	var fq = p.indexOf("？");
-	if (fq >= 0) {
-		var extra = p.slice(fq + 1).replace(/^[?&]+/, "");
-		p = p.slice(0, fq);
+	var eq = p.indexOf("?");
+	var splitAt = fq >= 0 && eq >= 0 ? Math.min(fq, eq) : fq >= 0 ? fq : eq;
+	if (splitAt >= 0) {
+		var extra = p.slice(splitAt + 1).replace(/^[?&]+/, "").replace(/&amp;/gi, "&");
+		p = p.slice(0, splitAt);
 		if (extra) q += (q ? "&" : "?") + extra;
 	}
 	p = p.toLowerCase().replace(/[^a-z0-9]+$/, "").replace(/\.html?$/, "").replace(/[^a-z0-9]+$/, "");

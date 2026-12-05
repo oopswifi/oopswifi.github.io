@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-OL3e3WhxaGwJ2eVWTIHz6QgXMDLked7yTAocJ29U+ok='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-xEVTJoa8onuzuukazSe0u/o06rc7VHhOSw4oZGTgTB8='">
 <title>攻略与结局指南 · 糟了！我只是来恋综修网线的</title>
     <meta name="description" content="《糟了！我只是来恋综修网线的》攻略。网页互动恋爱喜剧，序章和第一集免费，浏览器打开就能玩。心动值、节目热度和评级、限时抉择、剧情回溯、纸飞机怎么玩；HAPPY END、遗憾结局、番外和隐藏路线怎么来。剧透默认折叠。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -166,7 +166,6 @@
   <footer>糟了！我只是来恋综修网线的 · 画面和配音由 AI 生成 · 本作所有角色均为成年人，剧情纯属虚构 · <a href="./about.html">关于</a></footer>
 </main>
 <script>(function () {
-  if (location.search.length < 2) return;
   function shortTarget(target, search, hash) {
 	var cut = target.indexOf("#");
 	var own = cut < 0 ? "" : target.slice(cut);
@@ -189,8 +188,26 @@
 	});
 	return (mark < 0 ? rest : rest.slice(0, mark)) + q + (hash.length > 1 ? hash : own);
 }
-  var links = document.querySelectorAll('a[href^="./?"], a[href="./"]');
-  for (var i = 0; i < links.length; i++) links[i].setAttribute('href', shortTarget(links[i].getAttribute('href'), location.search, ''));
+  var q = location.search.length > 1 ? location.search : '';
+  var h = location.hash || '';
+  if (q) {
+    var links = document.querySelectorAll('a[href^="./?"], a[href="./"]');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', shortTarget(links[i].getAttribute('href'), q, ''));
+  }
+  // #1456: preserve ?ref= and current section #anchor across language-switcher links on about/guide pages.
+  if (q || h) {
+    var langLinks = document.querySelectorAll('nav.langs a[href], .langs a[href]');
+    for (var j = 0; j < langLinks.length; j++) {
+      var href = langLinks[j].getAttribute('href') || '';
+      if (!href || href === '#' || /^https?:/.test(href) || langLinks[j].getAttribute('aria-current') === 'page') continue;
+      if (href.indexOf('#') === 0) {
+        if (q) langLinks[j].setAttribute('href', q + href);
+        continue;
+      }
+      var keepHash = href.indexOf('#') >= 0 ? '' : (h && h !== '#zh-hant' ? h : '');
+      langLinks[j].setAttribute('href', shortTarget(href, q, keepHash));
+    }
+  }
 })();</script>
 </body>
 </html>
