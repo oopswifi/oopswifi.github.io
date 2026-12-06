@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-5OQiN9qydIzOaZMJJCBXejjwu+Y4TcXFD/HjhQBT+sA='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-8rS+tDxMxMsSxEllhSrvTtWh/AEtSSWY9oJWO568k1Y='">
 <meta name="robots" content="noindex">
 <title>免费试玩 · 糟了！我只是来恋综修网线的</title>
     <meta name="color-scheme" content="only light">
@@ -38,7 +38,15 @@
   }
   fit();
   addEventListener('resize', fit);
-  a.addEventListener('click', fit);
+  a.addEventListener('click', function (e) {
+    fit();
+    if (a.target !== '_blank' || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var w = null;
+    try { w = window.open(a.href, '_blank'); } catch (_) {}
+    if (w) { try { w.opener = null; } catch (_) {} }
+    else { location.href = a.href; }
+  });
 })();</script>
 </body>
 </html>

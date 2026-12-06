@@ -69,6 +69,7 @@
     <tr><td>价格 Price</td><td>序章和第一集免费；完整版激活码 US$1，一次购买，以后的更新免费 · Free demo; one-time code for the full game</td></tr>
     <tr><td>开发者 Developer</td><td>iCodeWoods</td></tr>
     <tr><td>网址 Website</td><td><a href="https://oopswifi.github.io/">https://oopswifi.github.io/</a></td></tr>
+    <tr><td>官方入口 Official listings</td><td><a href="https://apps.microsoft.com/detail/9NKN2TZDNWVR">Microsoft Store</a> · <a href="https://icodewoods.itch.io/oops-fix-the-wifi">itch.io</a> · <a href="https://gamejolt.com/games/oops-fix-the-wifi/1125093">Game Jolt</a> · <a href="https://open-vsx.org/extension/craftleaf-studio/oops-wifi-moyu">Open VSX</a> · <a href="https://lemmasoft.renai.us/forums/viewtopic.php?t=71390">Lemma Soft</a> · <a href="https://ifdb.org/viewgame?id=iqd74jxyia7nm5zv">IFDB</a> · <a href="https://www.indiedb.com/games/oops-im-just-here-to-fix-the-wi-fi">IndieDB</a></td></tr>
     <tr><td>联系 Contact</td><td><a href="mailto:icodewoods@gmail.com">icodewoods@gmail.com</a></td></tr>
   </table>
 
@@ -88,12 +89,14 @@ On stream, say: oopswifi.github.io/en</code></pre>
   <span lang="en">A click-to-play frame for articles: until a reader clicks, it holds one picture and nothing of the game, and nothing plays by itself. The click opens the free demo in the frame (on phones and in frames too small to play in, in a new tab). The game runs on its own site, so saves never reach yours; to buy the full game or enter a code, it opens its own site in a new tab with the reader's run; until the click, the frame holds no tracker and no cookie. After it, the game counts anonymous events with Umami as on its own site: no cookies, and never your page's address; nothing is counted with Do Not Track, Global Privacy Control or the game's “Opt out of anonymous stats” (<a href="./about-en.html#privacy">Privacy</a>).</span></p>
   <pre><code>&lt;iframe src=&quot;https://oopswifi.github.io/embed.html?lang=zh-Hans&quot; title=&quot;《糟了！我只是来恋综修网线的》免费试玩&quot; width=&quot;640&quot; height=&quot;360&quot; style=&quot;width:100%;max-width:960px;aspect-ratio:16/9;height:auto;border:0&quot; allowfullscreen loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
 &lt;p&gt;&lt;a href=&quot;https://oopswifi.github.io/?ref=editorial&amp;lang=zh-Hans&quot;&gt;▶ 在浏览器里免费试玩《糟了！我只是来恋综修网线的》&lt;/a&gt;&lt;/p&gt;</code></pre>
+  <p>如果网站给 iframe 加了 <code>sandbox</code>，请包含 <code>allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox</code>（购买与输入激活码会在新标签页打开官网）。<br>
+  <span lang="en">If your platform adds <code>sandbox</code> to frames, include <code>allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox</code> (buying and entering a code open the game's site in a new tab).</span></p>
   <div class="embed-demo"><iframe src="./embed.html?from=press" title="糟了！我只是来恋综修网线的免费试玩（预览）" allowfullscreen loading="lazy"></iframe></div>
   <p>邮件和不允许 iframe 的网站，用图片加链接：<span lang="en">Newsletters and sites without frames: a picture link.</span></p>
   <pre><code>&lt;a href=&quot;https://oopswifi.github.io/?ref=editorial&amp;lang=zh-Hans&quot;&gt;&lt;img src=&quot;https://oopswifi.github.io/embed/card.jpg&quot; width=&quot;600&quot; height=&quot;338&quot; alt=&quot;《糟了！我只是来恋综修网线的》：点击免费试玩（序章和第一集）&quot; style=&quot;display:block;max-width:100%;height:auto;border:0&quot;&gt;&lt;/a&gt;
 &lt;p&gt;&lt;a href=&quot;https://oopswifi.github.io/?ref=editorial&amp;lang=zh-Hans&quot;&gt;▶ 免费试玩《糟了！我只是来恋综修网线的》：浏览器打开就能玩&lt;/a&gt;&lt;/p&gt;</code></pre>
   <p>繁体中文的文章：把代码里的 <code>lang=zh-Hans</code> 都换成 <code>lang=zh-Hant</code>，游戏就用繁体打开。<span lang="en">English articles: leave out <code>?lang=zh-Hans</code> and <code>&amp;lang=zh-Hans</code>, and the reader's browser picks the language.</span></p>
-  <p>纯文字 Plain text: <code>免费试玩《糟了！我只是来恋综修网线的》：https://oopswifi.github.io/?ref=editorial&amp;lang=zh-Hans</code><br>itch.io 上也能玩 Also on itch.io: <a href="https://stardustdemo.itch.io/oops-fix-the-wifi">https://stardustdemo.itch.io/oops-fix-the-wifi</a>（中国大陆可能打不开 · may not open in mainland China）</p>
+  <p>纯文字 Plain text: <code>免费试玩《糟了！我只是来恋综修网线的》：https://oopswifi.github.io/?ref=editorial&amp;lang=zh-Hans</code><br>itch.io 上也能玩 Also on itch.io: <a href="https://icodewoods.itch.io/oops-fix-the-wifi">https://icodewoods.itch.io/oops-fix-the-wifi</a>（中国大陆可能打不开 · may not open in mainland China）</p>
 
   <h2>AI 声明 AI disclosure</h2>
   <p>游戏画面由 AI 生成；角色配音（中文）也由 AI 生成，默认开着：序章和第一集每个角色都有，完整版里是女生的台词，不想要可以在「设置」里关掉「角色配音」。所有角色均为成年人，剧情纯属虚构。发布视频时，请按平台要求标注 AI 生成内容；开着配音录的视频里也有 AI 合成的声音。本作含暧昧和亲密情节（泳装、吻戏），无裸露<br>

@@ -16,9 +16,11 @@ Oops! I'm Just Here to Fix the Wi-Fi (糟了！我只是来恋综修网线的) i
 - AI: 画面由 AI 图像模型生成并经过修图；剧情和代码由开发者借助 AI 助手（GitHub Copilot）写成并审改；音乐和音效由游戏用程序实时合成；角色配音由 AI 语音模型（Qwen3-TTS）生成（序章和第一集每个角色都有，完整版里是女生的台词，可在「设置」里关掉），每个角色的声音按文字描述设计，没有使用任何真人的录音。
 - 网址 Website: https://oopswifi.github.io/ (English: https://oopswifi.github.io/en/)
 - 购买 Store: https://payhip.com/b/XiZc4（Payhip）
-- itch.io: https://stardustdemo.itch.io/oops-fix-the-wifi
+- itch.io: https://icodewoods.itch.io/oops-fix-the-wifi
 - Game Jolt: https://gamejolt.com/games/oops-fix-the-wifi/1125093
-- Newgrounds: https://www.newgrounds.com/portal/view/1065689
+- Microsoft Store: https://apps.microsoft.com/detail/9NKN2TZDNWVR
+- Open VSX: https://open-vsx.org/extension/craftleaf-studio/oops-wifi-moyu
+- Lemma Soft: https://lemmasoft.renai.us/forums/viewtopic.php?t=71390
 - IFDB / IndieDB: https://ifdb.org/viewgame?id=iqd74jxyia7nm5zv · https://www.indiedb.com/games/oops-im-just-here-to-fix-the-wi-fi
 - 联系 Contact: icodewoods@gmail.com
 
