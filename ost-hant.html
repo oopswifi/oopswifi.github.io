@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-bsQi5JO3WcJqU2xeeXCuXhlSz2dG3qMtzrc41qJMU80='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-Yu50r4z0RuTcayn9RrI5C797ktAGNq8cDcGygGpGUJA='">
 <title>修網線電臺 · 糟了！我只是來戀綜修網線的</title>
     <meta name="description" content="「修網線電臺」：《糟了！我只是來戀綜修網線的》的遊戲原聲，在瀏覽器裡即時合成的 8 首合成器 BGM，配一個 25 分鐘番茄鐘，寫程式碼、自習的時候開著。點一下才出聲。序章和第一集免費試玩。" itemprop="description">
     <meta name="color-scheme" content="only light">
@@ -197,6 +197,14 @@ class AudioEngine {
    * main.ts). The sound pauses then, as in a hidden tab, and plays on when the game has the focus again.
    */
   away                = () => false;
+  /** A portal's ad is on screen (#1512): silent until it ends, whatever the focus does meanwhile. */
+          adBreak = false;
+  /** Stops every sound while a portal's ad plays and restarts it after (#1512). */
+  setAdBreak(on         ) {
+    this.adBreak = on;
+    if (on) void this.ctx?.suspend().catch(() => {});
+    else this.wake();
+  }
   /**
    * Must be called from a user gesture (browser autoplay policy). Never throws (#987): Lockdown Mode on an iPhone, iPad or
    * Mac has no Web Audio, and a browser may refuse a context; the game then plays silent, and the tap that called this
@@ -283,7 +291,7 @@ class AudioEngine {
           wake(gesture = false) {
     const ctx = this.ctx;
     if (!ctx || ctx.state === 'running' || ctx.state === 'closed' || document.visibilityState !== 'visible') return;
-    if (!gesture && this.away()) return;
+    if (this.adBreak || (!gesture && this.away())) return;
     if (this.bgmVolume === 0 && this.sfxVolume === 0 && this.voiceVolume === 0) return;
     void ctx.resume().catch(() => {});
   }
