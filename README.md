@@ -18,4 +18,6 @@ Videos, screenshots and clips of any part of the game are welcome, monetised one
 
 媒体与主播资料 / Press kit: https://oopswifi.github.io/press.html
 
+[![Play Oops! I'm Just Here to Fix the Wi-Fi on Foundplay](https://foundplay.io/badge/oops-i-m-just-here-to-fix-the-wi-fi.svg?style=verified)](https://foundplay.io/games/oops-i-m-just-here-to-fix-the-wi-fi?utm_source=badge)
+
 © 2026 iCodeWoods.
