@@ -4,7 +4,7 @@
 
 第一人称真人风互动恋爱喜剧：你只是来恋综片场修网线的，结果被总导演抓去当了男嘉宾。序章和第一集免费试玩，完整版用激活码解锁。手机（竖着横着都行）或电脑浏览器都能玩。
 
-**Oops! I'm Just Here to Fix the Wi-Fi**: an interactive dating-show comedy in English and Chinese, played in the browser. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead. The prologue and episode 1 are free; images and the Chinese voice acting are AI-generated.
+**Oops! I'm Just Here to Fix the Wi-Fi**: an interactive dating-show comedy in English and Chinese, played in the browser. A laid-off programmer comes to fix the Wi-Fi on a dating show and is cast as its male lead. The prologue and episode 1 are free; images and the voice acting (English in an English game's free demo, otherwise Chinese) are AI-generated.
 
 ▶ **Play free in your browser (English, 简体, 繁體): https://oopswifi.github.io/?ref=github**
 
