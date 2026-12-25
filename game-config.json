@@ -52,8 +52,8 @@
   },
   "english": "full",
   "whatsNew": {
-    "version": "0.23.46",
-    "zh": "竖着拿手机字更大，面板和试玩结尾更好读",
-    "en": "Bigger text on upright phones, easier-to-read panels and demo end"
+    "version": "0.23.47",
+    "zh": "手机上照片四周不再黑边，试玩结尾按钮更清楚",
+    "en": "Phones: no black bars around the photo; a clearer demo end"
   }
 }
