@@ -52,8 +52,8 @@
   },
   "english": "full",
   "whatsNew": {
-    "version": "0.23.49",
-    "zh": "解锁卡和本集结算换上深色面板，序章更快见到女嘉宾",
-    "en": "Dark glass unlock and recap cards; the prologue gets to the show sooner"
+    "version": "0.23.50",
+    "zh": "标题画面不再挡住嘉宾的脸，选错了会告诉你在哪重选",
+    "en": "Nothing covers the guests’ faces on the title; a tip shows how to redo a choice"
   }
 }
