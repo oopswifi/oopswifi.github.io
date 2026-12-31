@@ -52,8 +52,8 @@
   },
   "english": "full",
   "whatsNew": {
-    "version": "0.23.50",
-    "zh": "标题画面不再挡住嘉宾的脸，选错了会告诉你在哪重选",
-    "en": "Nothing covers the guests’ faces on the title; a tip shows how to redo a choice"
+    "version": "0.23.51",
+    "zh": "跨年后接着玩，年度报告也会保留你最长的一局",
+    "en": "Your 2026 report keeps its longest run after New Year"
   }
 }
